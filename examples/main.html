@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ural Hearts · пример: верх главной</title>
+<link rel="icon" href="../assets/brand/favicon-mark.svg">
+<link rel="stylesheet" href="../ds.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></symbol><symbol id="i-tg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol><symbol id="i-max" viewBox="90 90 820 820" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.785 0 375.947 171.001 375.947 381.604.707 207.346-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574Z"/></symbol><symbol id="i-vk" viewBox="0 0 24 24" fill="currentColor"><path d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" /></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></symbol><symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2z" />
+  <path d="M4.14 15.08q3.93-2.355 7.86.42c2.74 1.94 5.49 2 8.23.19" /></symbol><symbol id="i-waves" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol></svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="../assets/brand/logo-header.svg" alt="Ural Hearts"></a>
+    <nav><a class="on" href="#">Поездки</a><a href="#">Мероприятия</a><a href="#">Гидроциклы</a><a href="#">Мерч</a><a href="#">О клубе</a><a href="#">Отзывы</a></nav>
+    <div class="soc"><a href="#" aria-label="Telegram"><svg class="ico"><use href="#i-tg"/></svg></a><a href="#" aria-label="MAX"><svg class="ico"><use href="#i-max"/></svg></a></div>
+    <a class="btn btn-main btn-sm" href="#">Связаться с Катей</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="margin-top:20px">
+    <img src="../assets/img/sheregesh-slope-2.jpg" alt="">
+    <div class="in">
+      <span class="pill-meta"><i class="dot"></i>22–25 января 2027<span class="loc">&nbsp;· Шерегеш, Горная Шория</span></span>
+      <h1 class="h1">Флагманский Шерегеш</h1>
+      <p>Гора Зелёная: склон, горные снегоходы, баня и общий стол. Запись откроется на следующей неделе.</p>
+      <div class="acts"><a class="btn btn-main" href="#">Подробнее<svg class="ar"><use href="#ar"/></svg></a><a class="btn btn-ghost" href="#">Все поездки</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><div><h2 class="h2">Поездки клуба</h2><p class="lead">Клуб предпринимателей и руководителей, которые выбираются в дикие места России вместе.</p></div></div>
+    <div class="chips"><span class="chip on">Все</span><span class="chip">Снегоходные</span><span class="chip">Гидроциклы</span><span class="chip">Квадротуры</span><span class="chip">Бизнес-мероприятия</span><span class="chip">Активные мероприятия</span><span class="chip">Экспедиции</span><span class="chip">Рыбалка</span></div>
+    <div class="grid">
+      <a class="card" href="#"><div class="ph"><img src="../assets/img/sheregesh-ride-1.jpg" alt=""><span class="tag">Снегоходы</span></div><div class="bd"><span class="cap">22–25 января 2027</span><h3 class="h3">Флагманский Шерегеш</h3><p>Флагман на горе Зелёная: склон, горные снегоходы, баня и общий стол.</p><span class="link-ar">Подробнее<svg class="ar"><use href="#ar"/></svg></span></div></a>
+      <a class="card" href="#"><div class="ph"><img src="../assets/img/card-manpupuner.jpg" alt=""><span class="tag">Снегоходы</span></div><div class="bd"><span class="cap">Март 2027</span><h3 class="h3">Плато Маньпупунёр</h3><p>Утилитарные снегоходы к семи столбам выветривания, одному из семи чудес России.</p><span class="link-ar">Записаться<svg class="ar"><use href="#ar"/></svg></span></div></a>
+      <a class="card" href="#"><div class="ph"><img src="../assets/img/toast.jpg" alt=""><span class="tag">Бизнес</span></div><div class="bd"><span class="cap">Июнь 2027</span><h3 class="h3">Российско-китайский саммит</h3><p>Неформальная встреча с китайскими партнёрами по ГМК, строительству, энергетике и финансам.</p><span class="link-ar">Записаться<svg class="ar"><use href="#ar"/></svg></span></div></a>
+      <a class="card" href="#"><div class="ph"><img src="../assets/img/card-pmef.jpg" alt=""><span class="tag">Бизнес</span></div><div class="bd"><span class="cap">16–19 июня 2027</span><h3 class="h3">Закрытый вечер на ПМЭФ</h3><p>Закрытая встреча сообщества на полях Петербургского международного экономического форума.</p><span class="link-ar">Записаться<svg class="ar"><use href="#ar"/></svg></span></div></a>
+      <a class="card" href="#"><div class="ph"><img src="../assets/img/dance.jpg" alt=""><span class="tag">Бизнес</span></div><div class="bd"><span class="cap">5–6 июля 2027</span><h3 class="h3">Иннопром</h3><p>Сообщество на Иннопроме: только первый и второй дни выставки.</p><span class="link-ar">Записаться<svg class="ar"><use href="#ar"/></svg></span></div></a>
+      <a class="card" href="#"><div class="ph"><img src="../assets/img/card-kurils.jpg" alt=""><span class="tag">Экспедиция</span></div><div class="bd"><span class="cap">Август 2027</span><h3 class="h3">Курилы</h3><p>Экспедиция клуба на Курильские острова.</p><span class="link-ar">Записаться<svg class="ar"><use href="#ar"/></svg></span></div></a>
+      <a class="card" href="#"><div class="ph"><img src="../assets/img/card-pelym.jpg" alt=""><span class="tag">Рыбалка</span></div><div class="bd"><span class="cap">Сентябрь 2027</span><h3 class="h3">Пелымский туман</h3><p>Рыбалка клуба на таёжной реке Пелым.</p><span class="link-ar">Записаться<svg class="ar"><use href="#ar"/></svg></span></div></a>
+      <a class="card" href="#"><div class="ph"><img src="../assets/img/putorana-03.jpg" alt=""><span class="tag">Экспедиция</span></div><div class="bd"><span class="cap">Август 2028</span><h3 class="h3">Плато Путорана 2</h3><p>Вторая экспедиция клуба на плато Путорана.</p><span class="link-ar">Записаться<svg class="ar"><use href="#ar"/></svg></span></div></a>
+    </div>
+  </section>
+  <div style="height:64px"></div>
+</main>
+</body>
+</html>

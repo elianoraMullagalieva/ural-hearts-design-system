@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ural Hearts · дизайн-система сайта</title>
+<meta name="description" content="Дизайн-система сайта клуба Ural Hearts: стиль текущего сайта, облегчённый. Цвета, типографика, компоненты и примеры блоков «было → стало».">
+<meta property="og:title" content="Ural Hearts · дизайн-система сайта">
+<meta property="og:image" content="assets/examples/after-main.jpg">
+<link rel="icon" href="assets/brand/favicon-mark.svg">
+<link rel="stylesheet" href="ds.css">
+<style>
+/* только для страницы-образца */
+.ds-intro{padding:clamp(40px,7vh,88px) 0 0}
+.ds-intro .meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.ds-intro .h1{margin-top:18px;max-width:14ch}
+.ds-intro .lead{margin-top:16px;max-width:620px}
+.ds-intro .chg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:36px}
+.ds-intro .chg div{background:var(--surface);border-radius:var(--r);padding:18px;display:flex;gap:12px}
+.ds-intro .chg .ico{color:var(--orange);margin-top:2px}
+.ds-intro .chg b{display:block;font-weight:600;margin-bottom:4px}
+.ds-intro .chg span{font-size:var(--fs-cap);color:var(--muted);line-height:1.5}
+.ds-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.ds-sec{padding-top:clamp(64px,9vh,120px)}
+.ds-head{display:grid;gap:10px;margin-bottom:28px;justify-items:start}
+.ds-head .num{display:flex;align-items:center;gap:12px;font-size:var(--fs-cap);color:var(--muted)}
+.ds-head .num:after{content:"";width:28px;height:1px;background:var(--line-2)}
+.ds-head .cap{margin-top:10px;max-width:640px}
+.stage{border:1px dashed var(--line-2);border-radius:var(--r-lg);padding:clamp(16px,2.4vw,32px)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start}
+.cmp figure{margin:0}
+.cmp .shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.cmp figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.cmp figcaption b{font-weight:600}
+.cmp-notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:18px 0 22px}
+.cmp-notes div{border-top:1px solid var(--line-2);padding-top:12px;font-size:var(--fs-cap);color:var(--muted);line-height:1.5}
+.cmp-notes b{display:block;color:var(--text);font-weight:600;margin-bottom:4px}
+.ex+.ex{margin-top:clamp(48px,7vh,88px)}
+.ex-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.rules .feat p{font-size:var(--fs-body)}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.sw div{border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:var(--surface)}
+.sw i{display:block;height:96px}
+.sw span{display:block;padding:12px}
+.sw b{display:block;font-weight:600;font-size:var(--fs-cap)}
+.type-row{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+.space{display:grid;gap:10px}
+.space div{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.space i{display:block;height:14px;background:var(--orange);border-radius:4px;opacity:.85}
+.radii{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
+.radii div{width:120px;height:84px;background:var(--surface-2);border:1px solid var(--line-2);display:grid;place-items:end start;padding:10px;font-size:var(--fs-cap);color:var(--muted)}
+.icons{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.icons figure{margin:0;background:var(--surface);border-radius:14px;padding:16px 8px 12px;text-align:center}
+.icons img,.icons .ico{width:28px;height:28px;margin:0 auto}
+.icons figcaption{margin-top:10px;font-size:var(--fs-cap);color:var(--muted);overflow-wrap:anywhere;hyphens:auto}
+.row-flex{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.states{display:grid;grid-template-columns:140px repeat(3,minmax(0,1fr));gap:16px;align-items:center}
+.states .cap.h{color:var(--text)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.merch-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.15fr);gap:var(--gap);align-items:stretch}
+.merch-row .sheet{max-width:none}
+.drawer-wrap{display:flex;gap:var(--gap);flex-wrap:wrap;align-items:flex-start}
+.phone{width:340px;max-width:100%;border:1px solid var(--line-2);border-radius:28px;padding:10px;background:#0a0a0a}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 14px}
+.phone .bar img{height:22px}
+.final{margin-top:clamp(64px,9vh,120px);background:var(--surface);border-radius:var(--r-lg);padding:clamp(28px,4vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.final ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+.final li{display:grid;grid-template-columns:36px 1fr;gap:12px;counter-increment:s}
+.final li:before{content:counter(s,decimal-leading-zero);color:var(--muted);font-size:var(--fs-cap);padding-top:.25em}
+@media (max-width:1100px){.ds-intro .chg,.cmp-notes{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr 1fr}.sw{grid-template-columns:repeat(3,1fr)}.icons{grid-template-columns:repeat(4,1fr)}.merch-row{grid-template-columns:1fr 1fr}.final{grid-template-columns:1fr}}
+@media (max-width:640px){.ds-intro .chg,.cmp-notes,.rules,.two,.merch-row,.cmp{grid-template-columns:1fr}.sw{grid-template-columns:1fr 1fr}.type-row{grid-template-columns:1fr;gap:6px}.states{grid-template-columns:1fr 1fr}.states .cap.h{grid-column:1/-1}.space div{grid-template-columns:90px 1fr}.icons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></symbol><symbol id="i-tg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol><symbol id="i-max" viewBox="90 90 820 820" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.785 0 375.947 171.001 375.947 381.604.707 207.346-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574Z"/></symbol><symbol id="i-vk" viewBox="0 0 24 24" fill="currentColor"><path d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" /></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></symbol><symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2z" />
+  <path d="M4.14 15.08q3.93-2.355 7.86.42c2.74 1.94 5.49 2 8.23.19" /></symbol><symbol id="i-waves" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol></svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="assets/brand/logo-header.svg" alt="Ural Hearts"></a>
+    <nav><a class="on" href="#">Поездки</a><a href="#">Мероприятия</a><a href="#">Гидроциклы</a><a href="#">Мерч</a><a href="#">О клубе</a><a href="#">Отзывы</a></nav>
+    <div class="soc"><a href="#" aria-label="Telegram"><svg class="ico"><use href="#i-tg"/></svg></a><a href="#" aria-label="MAX"><svg class="ico"><use href="#i-max"/></svg></a></div>
+    <a class="btn btn-main btn-sm" href="#">Связаться с Катей</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ ВСТУПЛЕНИЕ ============ -->
+<section class="ds-intro"><div class="wrap">
+  <div class="meta rv"><span class="pulse"></span><span class="cap">Ural Hearts · сайт клуба</span><span class="cap">Версия 1.0 · 07.12.2026 · на согласование</span></div>
+  <h1 class="h1 rv" style="--d:1">Дизайн-система сайта</h1>
+  <p class="lead rv" style="--d:2">Это стиль вашего сайта: тёмный фон, фирменный оранжевый, фото с выездов и характер клуба. Мы его не меняем, а облегчаем, чтобы сайт выглядел современно и спокойно, а главное внимание получали фотографии и поездки.</p>
+  <div class="chg">
+    <div class="rv" style="--d:3"><svg class="ico"><use href="#i-check"/></svg><p><b>Стиль сохранён</b><span>Тёмный фон, Ural Orange, логотип, фото и порядок блоков как сейчас.</span></p></div>
+    <div class="rv" style="--d:4"><svg class="ico"><use href="#i-check"/></svg><p><b>Меньше шума</b><span>Шапка в одну строку, тихие плашки на фото, короткие карточки.</span></p></div>
+    <div class="rv" style="--d:5"><svg class="ico"><use href="#i-check"/></svg><p><b>Шрифт из брендбука</b><span>Manrope вместо системного Arial, который сейчас видят посетители.</span></p></div>
+    <div class="rv" style="--d:6"><svg class="ico"><use href="#i-check"/></svg><p><b>Всё ведёт к Кате</b><span>Записаться, забронировать мерч, спросить: заявка в Telegram или MAX.</span></p></div>
+  </div>
+  <nav class="ds-nav rv" style="--d:7" aria-label="Разделы"><a class="chip on" href="#before-after">Было → стало</a><a class="chip" href="#rules">Принципы</a><a class="chip" href="#color">Цвета</a><a class="chip" href="#type">Типографика</a><a class="chip" href="#grid">Сетка</a><a class="chip" href="#icons">Иконки</a><a class="chip" href="#ui">Кнопки</a><a class="chip" href="#forms">Формы</a><a class="chip" href="#cards">Карточки</a><a class="chip" href="#jetski">Гидроциклы</a><a class="chip" href="#merch">Мерч</a><a class="chip" href="#people">Люди и места</a><a class="chip" href="#footer">Подвал</a></nav>
+</div></section>
+
+<!-- ============ 01 БЫЛО → СТАЛО ============ -->
+<section class="ds-sec" id="before-after"><div class="wrap">
+  <div class="ds-head rv"><span class="num">01</span><div><h2 class="h2">Было → стало</h2><p class="cap">Два блока текущего сайта, переработанные в этой системе. Слева то, что есть сейчас, справа предложение. Тексты и фото ваши.</p></div></div>
+
+  <div class="ex">
+    <div class="ex-top rv"><h3 class="h3">Шапка, первый экран и карточки поездок</h3><a class="link-ar" href="examples/main.html" target="_blank">Открыть живой блок<svg class="ar"><use href="#ar"/></svg></a></div>
+    <div class="cmp-notes rv">
+      <div><b>Шапка в одну строку</b>Вместо семи цветных иконок, телефона и двух кнопок: меню, Telegram, MAX и «Связаться с Катей».</div>
+      <div><b>Первый экран дышит</b>Фото без лишних надписей поверх, дата в тихой плашке, две кнопки.</div>
+      <div><b>Тихие плашки</b>Категория на фото полупрозрачной таблеткой, без оранжевого капса.</div>
+      <div><b>Короткие карточки</b>Дата, название, две строки описания и одна ссылка. Подробности внутри.</div>
+    </div>
+    <div class="cmp">
+      <figure class="rv"><div class="shot"><img src="assets/examples/before-main.jpg" alt="Сейчас: шапка, первый экран и карточки" loading="lazy"></div><figcaption class="cap"><b>Сейчас</b><span>прототип</span></figcaption></figure>
+      <figure class="rv" style="--d:1"><div class="shot"><img src="assets/examples/after-main.jpg" alt="Предложение: тот же блок, облегчённый" loading="lazy"></div><figcaption class="cap"><b>Предлагаем</b><span>в стиле клуба, облегчённо</span></figcaption></figure>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-top rv"><h3 class="h3">Магазин мерча и бронь</h3><a class="link-ar" href="examples/merch.html" target="_blank">Открыть живой блок<svg class="ar"><use href="#ar"/></svg></a></div>
+    <div class="cmp-notes rv">
+      <div><b>Бронь вместо заказа</b>Кнопка «Забронировать» и выбор размера прямо на карточке. Оплаты на сайте нет.</div>
+      <div><b>Форма на одной карточке</b>Имя и Telegram. Заявка уходит Кате, она подтверждает бронь.</div>
+      <div><b>Как это работает</b>Понятно с первого взгляда: короткая подсказка рядом с заголовком.</div>
+      <div><b>Ровная сетка</b>Карточки одной высоты, цены и кнопки на одной линии.</div>
+    </div>
+    <div class="cmp">
+      <figure class="rv"><div class="shot"><img src="assets/examples/before-merch.jpg" alt="Сейчас: магазин мерча" loading="lazy"></div><figcaption class="cap"><b>Сейчас</b><span>прототип</span></figcaption></figure>
+      <figure class="rv" style="--d:1"><div class="shot"><img src="assets/examples/after-merch.jpg" alt="Предложение: магазин мерча с бронью" loading="lazy"></div><figcaption class="cap"><b>Предлагаем</b><span>бронь без оплаты</span></figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 02 ПРИНЦИПЫ ============ -->
+<section class="ds-sec" id="rules"><div class="wrap">
+  <div class="ds-head rv"><span class="num">02</span><div><h2 class="h2">Принципы</h2><p class="cap">Шесть правил, по которым собирается каждая страница.</p></div></div>
+  <div class="rules">
+    <div class="feat rv"><span class="n">Цвет</span><h3 class="h3">Оранжевый — только главное</h3><p>Главная кнопка, активный фильтр и маленькая точка-маркер. На карточках и плашках оранжевого нет.</p></div>
+    <div class="feat rv" style="--d:1"><span class="n">Шрифт</span><h3 class="h3">Один шрифт, три начертания</h3><p>Manrope из брендбука клуба: 400 текст, 600 подзаголовки и кнопки, 700 заголовки. Без капса.</p></div>
+    <div class="feat rv" style="--d:2"><span class="n">Размеры</span><h3 class="h3">Читается всеми</h3><p>Подпись от 14 px, текст 15–18 px. На низких экранах размеры мягко уменьшаются, на телефоне остаются крупными.</p></div>
+    <div class="feat rv"><span class="n">Плашки</span><h3 class="h3">Тихие поверх фото</h3><p>Полупрозрачные таблетки с размытием вместо ярких плашек. Фото остаётся главным.</p></div>
+    <div class="feat rv" style="--d:1"><span class="n">Текст</span><h3 class="h3">Коротко на карточке</h3><p>Дата, название, описание в две строки и одна ссылка. Подробности на странице поездки.</p></div>
+    <div class="feat rv" style="--d:2"><span class="n">Действия</span><h3 class="h3">Всё ведёт к Кате</h3><p>Записаться, забронировать, спросить: заявка уходит Кате в Telegram или MAX. Оплаты на сайте нет.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ 03 ЦВЕТА ============ -->
+<section class="ds-sec" id="color"><div class="wrap">
+  <div class="ds-head rv"><span class="num">03</span><div><h2 class="h2">Цвета</h2><p class="cap">Палитра вашего сайта. Основной цвет в интерфейсе дают фотографии с выездов.</p></div></div>
+  <div class="sw rv">
+    <div><i style="background:#0D0D0D"></i><span><b>Фон</b><span class="cap">#0D0D0D</span></span></div>
+    <div><i style="background:#151515"></i><span><b>Карточка</b><span class="cap">#151515</span></span></div>
+    <div><i style="background:#1C1C1C"></i><span><b>Наведение, поля</b><span class="cap">#1C1C1C</span></span></div>
+    <div><i style="background:#F2F2F2"></i><span><b>Текст</b><span class="cap">#F2F2F2</span></span></div>
+    <div><i style="background:#9C9C9C"></i><span><b>Вторичный текст</b><span class="cap">#9C9C9C</span></span></div>
+    <div><i style="background:#F6931E"></i><span><b>Ural Orange</b><span class="cap">#F6931E · акцент</span></span></div>
+  </div>
+</div></section>
+
+<!-- ============ 04 ТИПОГРАФИКА ============ -->
+<section class="ds-sec" id="type"><div class="wrap">
+  <div class="ds-head rv"><span class="num">04</span><div><h2 class="h2">Типографика</h2><p class="cap">Manrope. Размеры для экранов 1920 → 1440 → телефон. Чем крупнее текст, тем плотнее межбуквенный интервал, мелкому тексту немного воздуха.</p></div></div>
+  <div class="rv">
+    <div class="type-row"><span class="cap">Заголовок 1 · 76 → 60 → 40</span><span class="h1">Флагманский Шерегеш</span></div>
+    <div class="type-row"><span class="cap">Заголовок 2 · 46 → 37 → 30</span><span class="h2">Поездки клуба</span></div>
+    <div class="type-row"><span class="cap">Заголовок 3 · 23 → 20 → 19</span><span class="h3">Плато Маньпупунёр</span></div>
+    <div class="type-row"><span class="cap">Лид · 21 → 19 → 17</span><span class="lead" style="color:var(--text)">Клуб предпринимателей и руководителей, которые выбираются в дикие места России вместе.</span></div>
+    <div class="type-row"><span class="cap">Текст · 18 → 16 → 15</span><span>Гора Зелёная: склон, горные снегоходы, баня и общий стол. Запись откроется на следующей неделе.</span></div>
+    <div class="type-row"><span class="cap">Подпись · 16 → 14 → 14</span><span class="cap">22–25 января 2027 · Шерегеш, Горная Шория</span></div>
+  </div>
+</div></section>
+
+<!-- ============ 05 СЕТКА ============ -->
+<section class="ds-sec" id="grid"><div class="wrap">
+  <div class="ds-head rv"><span class="num">05</span><div><h2 class="h2">Сетка, отступы, скругления</h2><p class="cap">Контейнер до 1440 px, поля 16–56 px. Карточки в 4 колонки на компьютере, 2 на планшете, 1 на телефоне. Отступы кратны 4.</p></div></div>
+  <div class="two">
+    <div class="stage rv"><div class="space"><div><span class="cap">4 · подписи</span><i style="width:4px"></i></div><div><span class="cap">8 · чипы</span><i style="width:8px"></i></div><div><span class="cap">12 · иконка и текст</span><i style="width:12px"></i></div><div><span class="cap">16 · между карточками</span><i style="width:16px"></i></div><div><span class="cap">24 · внутри блока</span><i style="width:24px"></i></div><div><span class="cap">32 · группы</span><i style="width:32px"></i></div><div><span class="cap">48 · блоки</span><i style="width:48px"></i></div><div><span class="cap">64+ · разделы</span><i style="width:64px"></i></div></div></div>
+    <div class="stage rv" style="--d:1"><span class="cap">Скругления</span><div class="radii"><div style="border-radius:10px">10 · размер</div><div style="border-radius:16px">16 · карточка</div><div style="border-radius:22px">22 · блок</div><div style="border-radius:999px;place-items:center">кнопка</div></div></div>
+  </div>
+</div></section>
+
+<!-- ============ 06 ИКОНКИ ============ -->
+<section class="ds-sec" id="icons"><div class="wrap">
+  <div class="ds-head rv"><span class="num">06</span><div><h2 class="h2">Иконки</h2><p class="cap">Сейчас на сайте иконки нарисованы вручную: вместо логотипа MAX фиолетовый круг с надписью, Telegram повторяется трижды. Заменяем на официальные знаки и единый набор линейных иконок.</p></div></div>
+  <div class="stage rv" style="display:grid;gap:22px">
+    <div class="icons">
+      <figure><img src="assets/icons/social-color/telegram.svg" alt=""><figcaption>Telegram</figcaption></figure>
+      <figure><img src="assets/icons/social-color/max.svg" alt=""><figcaption>MAX</figcaption></figure>
+      <figure><img src="assets/icons/social-color/vk.svg" alt=""><figcaption>VK</figcaption></figure>
+      <figure><img src="assets/icons/social-color/youtube.svg" alt=""><figcaption>YouTube</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-tg"/></svg><figcaption>в шапке</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-max"/></svg><figcaption>в шапке</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-vk"/></svg><figcaption>в подвале</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-phone"/></svg><figcaption>телефон</figcaption></figure>
+    </div>
+    <div class="icons">
+      <figure><svg class="ico"><use href="#i-cal"/></svg><figcaption>даты</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-clock"/></svg><figcaption>время</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-pin"/></svg><figcaption>место</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-route"/></svg><figcaption>маршрут</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-snow"/></svg><figcaption>снегоходы</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-waves"/></svg><figcaption>гидроциклы</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-users"/></svg><figcaption>группа</figcaption></figure>
+      <figure><svg class="ico"><use href="#i-shield"/></svg><figcaption>безопасность</figcaption></figure>
+    </div>
+    <p class="cap">Логотип Instagram не используем: Meta признана в России экстремистской организацией. Если ссылка нужна, она идёт текстом с обязательной пометкой.</p>
+  </div>
+</div></section>
+
+<!-- ============ 07 КНОПКИ И ФИЛЬТРЫ ============ -->
+<section class="ds-sec" id="ui"><div class="wrap">
+  <div class="ds-head rv"><span class="num">07</span><div><h2 class="h2">Кнопки, фильтры, плашки</h2><p class="cap">Одна главная кнопка на экран. Все кнопки и чипы одной высоты, стрелка одна на весь сайт.</p></div></div>
+  <div class="stage rv" style="display:grid;gap:26px">
+    <div class="states">
+      <span class="cap h">Главная</span><a class="btn btn-main" href="#">Записаться<svg class="ar"><use href="#ar"/></svg></a><a class="btn btn-main is-hover" href="#">При наведении<svg class="ar"><use href="#ar"/></svg></a><a class="btn btn-main is-disabled" href="#">Мест нет</a>
+      <span class="cap h">Второстепенная</span><a class="btn btn-ghost" href="#">Все поездки</a><a class="btn btn-ghost is-hover" href="#">При наведении</a><a class="btn btn-ghost is-disabled" href="#">Недоступно</a>
+      <span class="cap h">Ссылка и мессенджер</span><a class="link-ar" href="#">Подробнее<svg class="ar"><use href="#ar"/></svg></a><a class="btn btn-ghost btn-sm" href="#"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a><a class="btn btn-ghost btn-sm" href="#"><svg class="ico"><use href="#i-max"/></svg>MAX</a>
+    </div>
+    <div class="chips"><span class="chip on">Все</span><span class="chip">Снегоходные</span><span class="chip is-hover">Гидроциклы</span><span class="chip">Квадротуры</span><span class="chip">Бизнес-мероприятия</span><span class="chip">Экспедиции</span><span class="chip">Рыбалка</span></div>
+    <div class="row-flex" style="background:url(assets/img/putorana-05.jpg) center 60%/cover;border-radius:var(--r);padding:32px"><span class="tag">Экспедиция</span><span class="pill-meta"><i class="dot"></i>Ближайший · 22–25 января</span><span class="seg"><button class="on">Будни</button><button>Выходные</button></span></div>
+  </div>
+</div></section>
+
+<!-- ============ 08 ФОРМЫ ============ -->
+<section class="ds-sec" id="forms"><div class="wrap">
+  <div class="ds-head rv"><span class="num">08</span><div><h2 class="h2">Формы и уведомления</h2><p class="cap">Минимум полей: имя и контакт. Ошибку видно сразу, после отправки человек понимает, что дальше.</p></div></div>
+  <div class="stage rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:start">
+    <div class="field"><label>Обычное</label><input class="input" placeholder="Как к вам обращаться"></div>
+    <div class="field"><label>В фокусе</label><input class="input is-focus" value="Анна"></div>
+    <div class="field"><label>Ошибка</label><input class="input is-err" value="+7 912"><span class="msg">Проверьте номер: не хватает цифр</span></div>
+    <div class="toast"><svg class="ico"><use href="#i-check"/></svg><p><b>Заявка у Кати</b><span class="cap">Она напишет вам в Telegram в течение дня.</span></p></div>
+  </div>
+</div></section>
+
+<!-- ============ 09 ШАПКА И МОБИЛЬНОЕ МЕНЮ ============ -->
+<section class="ds-sec" id="nav"><div class="wrap">
+  <div class="ds-head rv"><span class="num">09</span><div><h2 class="h2">Шапка и мобильное меню</h2><p class="cap">На компьютере шапка закреплена сверху (её видно в начале страницы). На телефоне логотип, кнопка «Связаться» и меню, которое выезжает справа.</p></div></div>
+  <div class="drawer-wrap rv">
+    <div class="phone"><div class="bar"><img src="assets/brand/logo-header.svg" alt=""><span class="icon-btn"><svg class="ico"><use href="#i-menu"/></svg></span></div><img src="assets/img/sheregesh-slope-2.jpg" alt="" style="border-radius:20px;aspect-ratio:3/4;object-fit:cover"></div>
+    <div class="drawer"><div class="top"><img src="assets/brand/logo-header.svg" alt="" style="height:22px"><span class="icon-btn"><svg class="ico"><use href="#i-x"/></svg></span></div><nav><a href="#">Поездки</a><a href="#">Мероприятия</a><a href="#">Гидроциклы</a><a href="#">Мерч</a><a href="#">О клубе</a><a href="#">Отзывы</a></nav><a class="btn btn-main" href="#">Связаться с Катей</a><div class="row-flex"><a class="btn btn-ghost btn-sm" href="#"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a><a class="btn btn-ghost btn-sm" href="#"><svg class="ico"><use href="#i-max"/></svg>MAX</a></div></div>
+  </div>
+</div></section>
+
+<!-- ============ 10 КАРТОЧКИ ============ -->
+<section class="ds-sec" id="cards"><div class="wrap">
+  <div class="ds-head rv"><span class="num">10</span><div><h2 class="h2">Карточки поездок</h2><p class="cap">Одна карточка для туров, регулярных продуктов, мероприятий и архива. Меняется только действие: «Записаться», «Обсудить с Катей», «Хочу повторить».</p></div></div>
+  <div class="grid">
+    <a class="card rv" href="#"><div class="ph"><img src="assets/img/sheregesh-ride-1.jpg" alt="" loading="lazy"><span class="tag">Снегоходы</span></div><div class="bd"><span class="cap">22–25 января 2027</span><h3 class="h3">Флагманский Шерегеш</h3><p>Флагман на горе Зелёная: склон, горные снегоходы, баня и общий стол.</p><span class="link-ar">Подробнее<svg class="ar"><use href="#ar"/></svg></span></div></a>
+    <a class="card rv" style="--d:1" href="#"><div class="ph"><img src="assets/img/card-atv-ural.jpg" alt="" loading="lazy"><span class="tag">Регулярный</span></div><div class="bd"><span class="cap">Лето, по набору</span><h3 class="h3">Квадроциклы по Уралу</h3><p>Корпоративные и дружеские выезды: общий подъём, грязь и вид, после которого команда разговаривает иначе.</p><span class="link-ar">Записаться<svg class="ar"><use href="#ar"/></svg></span></div></a>
+    <a class="card rv" style="--d:2" href="#"><div class="ph"><img src="assets/img/wild-kitchen-01.jpg" alt="" loading="lazy"><span class="tag">Мероприятие</span></div><div class="bd"><span class="cap">Круглый год, по запросу</span><h3 class="h3">Дикая кухня</h3><p>Гастрономический опыт на вершине горы, на берегу реки или у горного озера.</p><span class="link-ar">Обсудить с Катей<svg class="ar"><use href="#ar"/></svg></span></div></a>
+    <a class="card rv" style="--d:3" href="#"><div class="ph"><img src="assets/img/card-whale.jpg" alt="" loading="lazy"><span class="tag">Архив</span></div><div class="bd"><span class="cap">5–9 августа 2026</span><h3 class="h3">Китовый берег</h3><p>Глэмпинг на Баренцевом море, квадроциклы, киты и хребет Муста-Тунтури.</p><span class="link-ar">Хочу повторить<svg class="ar"><use href="#ar"/></svg></span></div></a>
+  </div>
+</div></section>
+
+<!-- ============ 11 ГИДРОЦИКЛЫ ============ -->
+<section class="ds-sec" id="jetski"><div class="wrap">
+  <div class="ds-head rv"><span class="num">11</span><div><h2 class="h2">Гидроциклы на Чусовой</h2><p class="cap">Собственный продукт клуба на отдельной живой странице. Главный блок: выбор маршрута, будни или выходные, цена сразу видна, бронь уходит Кате.</p></div></div>
+  <div class="route rv">
+    <div class="ph"><img src="assets/img/chusovaya-jetski-02.jpg" alt="" loading="lazy"><span class="pill-meta" style="position:absolute;left:18px;top:18px"><i class="dot"></i>Сезон 2027 · бронь с 15 мая</span></div>
+    <div class="in">
+      <div><span class="cap">База «Ключ-Камень» · «Железные караваны»</span><h3 class="h2" style="margin-top:8px">Выберите маршрут</h3></div>
+      <span class="seg"><button class="on">Будни</button><button>Выходные</button></span>
+      <div class="opts">
+        <div class="opt on"><b>«Малый железный караван»</b><span class="price">39 000 ₽</span><span class="cap">Полдня · 48 км · 4–4,5 ч, около 2 ч на воде · старт 10:00 или 15:00</span></div>
+        <div class="opt"><b>«Железные караваны Строгановых и Демидовых»</b><span class="price">64 500 ₽</span><span class="cap">Световой день · 72 км · 7–8 ч, около 3 ч на воде · старт 10:00, обед на базе</span></div>
+        <div class="opt soon"><b>«Железный караван Демидова»</b><span class="price cap">от 95 000 ₽</span><span class="cap">День · 168 км · запуск в 2028</span></div>
+      </div>
+      <div class="stats"><div><span class="cap">Маршрут</span><b>48 км</b></div><div><span class="cap">Время</span><b>4–4,5 ч</b></div><div><span class="cap">Ребёнок</span><b>+10 000 ₽</b></div></div>
+      <div class="row-flex"><a class="btn btn-main" href="#">Забронировать<svg class="ar"><use href="#ar"/></svg></a><span class="cap">Без оплаты на сайте, Катя подтвердит дату</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 12 МЕРЧ ============ -->
+<section class="ds-sec" id="merch"><div class="wrap">
+  <div class="ds-head rv"><span class="num">12</span><div><h2 class="h2">Мерч и бронь</h2><p class="cap">Бронь без оплаты: выбрали размер, нажали «Забронировать», заявка уходит Кате. Справа форма брони.</p></div></div>
+  <div class="merch-row">
+    <div class="mcard rv"><div class="ph"><img src="assets/img/merch-04.jpg" alt="" loading="lazy"></div><div class="bd"><div class="row"><h3 class="h3">Серая толстовка</h3><span class="price">9 000 ₽</span></div><p>Универсальная, удобная, греет в любую погоду.</p><div class="sizes"><button class="size">S</button><button class="size on">M</button><button class="size">L</button><button class="size">XL</button></div><a class="btn btn-main" href="#">Забронировать</a></div></div>
+    <div class="mcard rv" style="--d:1"><div class="ph"><img src="assets/img/merch-05.jpg" alt="" loading="lazy"></div><div class="bd"><div class="row"><h3 class="h3">Зимняя шапка</h3><span class="price">3 000 ₽</span></div><p>Не растягивается, греет и сидит лучше.</p><div class="sizes"><button class="size on">Один размер</button></div><a class="btn btn-main" href="#">Забронировать</a></div></div>
+    <form class="sheet rv" style="--d:2" onsubmit="return false">
+      <div class="top"><img src="assets/img/merch-04.jpg" alt=""><div><span class="cap">Бронь · размер M</span><h3 class="h3">Серая толстовка</h3></div></div>
+      <div class="field"><label for="n">Имя</label><input class="input" id="n" placeholder="Как к вам обращаться"></div>
+      <div class="field"><label for="c">Телефон или ник в Telegram</label><input class="input" id="c" placeholder="+7 или @username"></div>
+      <button class="btn btn-main">Отправить Кате</button>
+      <p class="cap note">Без оплаты на сайте. Катя напишет в Telegram и подтвердит бронь.</p>
+    </form>
+  </div>
+</div></section>
+
+<!-- ============ 13 ПРЕИМУЩЕСТВА, ЛЮДИ, МЕСТА ============ -->
+<section class="ds-sec" id="people"><div class="wrap">
+  <div class="ds-head rv"><span class="num">13</span><div><h2 class="h2">Преимущества, люди, места</h2><p class="cap">Блоки о клубе: почему туры другие, кто их делает, где живём. Тексты ваши, на карточках сокращены. Блок отзывов соберём, когда придут исходники скринов: в архиве они 195 px.</p></div></div>
+  <div class="grid-3">
+    <div class="feat rv"><span class="n">01</span><h3 class="h3">Проверенные участники</h3><p>Только активные, созидающие люди вокруг. С ними можно отдыхать, обсуждать новые проекты и запускать их после поездки.</p></div>
+    <div class="feat rv" style="--d:1"><span class="n">02</span><h3 class="h3">Всё включено уровня Premium</h3><p>С трапа самолёта ни о чём не нужно заботиться: встретят, заселят, экипировка и техника уже ждут.</p></div>
+    <div class="feat rv" style="--d:2"><span class="n">03</span><h3 class="h3">Полная безопасность</h3><p>Риски оценены заранее: проверенные гиды, брифинг, связь, аптечки и продуманная эвакуация.</p></div>
+  </div>
+  <div class="grid" style="margin-top:var(--gap)">
+    <div class="person rv"><div class="ph"><img src="assets/img/team-kristina.jpg" alt="" loading="lazy"></div><div class="bd"><span class="cap">Операционные процессы</span><h3 class="h3">Кристина</h3><p>Системный мозг клуба: из хаоса делает порядок, чтобы не путаться, кому какие лыжи и какой снегоход.</p></div></div>
+    <div class="person rv" style="--d:1"><div class="ph"><img src="assets/img/team-daniil.jpg" alt="" loading="lazy"></div><div class="bd"><span class="cap">Команда клуба</span><h3 class="h3">Даниил</h3><p>Сила и мощь сообщества: для него нет преград, чтобы каждый гость получил то, что хочет.</p></div></div>
+    <div class="place rv" style="--d:2"><div class="ph"><img src="assets/img/hotel-shermont.jpg" alt="" loading="lazy"></div><div class="bd"><span class="cap">Шерегеш, ул. Весенняя, 62</span><h3 class="h3">Шермонт</h3><p>Первый отель Шерегеша: видовые номера, своя горнолыжная инфраструктура, ресторан и забота о госте.</p></div></div>
+    <div class="place rv" style="--d:3"><div class="ph"><img src="assets/img/hotel-kluchkamen.jpg" alt="" loading="lazy"></div><div class="bd"><span class="cap">д. Каменка, Чусовая</span><h3 class="h3">Ключ-Камень</h3><p>Загородный клуб на берегу Чусовой: домики на скалах, бани с чаном. Точка старта туров на гидроциклах.</p></div></div>
+  </div>
+</div></section>
+
+<!-- ============ 14 СВЯЗЬ С КАТЕЙ ============ -->
+<section class="ds-sec" id="contact"><div class="wrap">
+  <div class="ds-head rv"><span class="num">14</span><div><h2 class="h2">Связь с Катей</h2><p class="cap">Финальный блок каждой страницы. Сюда ведут все «спросить» и «обсудить».</p></div></div>
+  <div class="contact rv">
+    <div class="in"><span class="cap">Не нашли своё?</span><h3 class="h2" style="margin-top:10px">Катя подберёт выезд под вас</h3><p class="lead">Корпоратив, индивидуальный тур или площадка: напишите, ответим лично.</p><div class="acts"><a class="btn btn-main" href="#"><svg class="ico"><use href="#i-tg"/></svg>Написать в Telegram</a><a class="btn btn-ghost" href="#"><svg class="ico"><use href="#i-max"/></svg>Написать в MAX</a></div></div>
+    <div class="ph"><img src="assets/img/jetski-katya-training.jpg" alt="" loading="lazy"></div>
+  </div>
+
+  <div class="final rv">
+    <div><span class="cap">Что дальше</span><h3 class="h2" style="margin-top:10px">Согласуем стиль и собираем страницы</h3></div>
+    <ol><li><span>Вы смотрите систему и примеры, присылаете комментарии одним сообщением.</span></li><li><span>Собираем главную, страницу гидроциклов и магазин в этой системе.</span></li><li><span>Показываем на тестовой ссылке, вносим правки и запускаем на вашем домене.</span></li></ol>
+  </div>
+</div></section>
+</main>
+
+<footer class="ftr" id="footer"><div class="wrap">
+  <div><a class="logo" href="#"><img src="assets/brand/logo-header.svg" alt="Ural Hearts"></a><p class="cap" style="margin-top:14px;max-width:300px">Клуб предпринимателей и руководителей, которые выбираются в дикие места России вместе.</p></div>
+  <div><h4>Поездки</h4><ul><li><a href="#">Туры и экспедиции</a></li><li><a href="#">Регулярные</a></li><li><a href="#">Мероприятия</a></li><li><a href="#">Гидроциклы</a></li></ul></div>
+  <div><h4>Клуб</h4><ul><li><a href="#">О клубе</a></li><li><a href="#">Мерч</a></li><li><a href="#">Партнёры</a></li><li><a href="#">Отзывы</a></li></ul></div>
+  <div><h4>Связь</h4><ul><li><a href="#">Telegram Кати</a></li><li><a href="#">MAX</a></li><li><a href="#">Политика конфиденциальности</a></li><li>© Ural Hearts, 2026</li></ul></div>
+</div></footer>
+
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -6% 0px', threshold:.06});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }));
+  document.querySelectorAll('.sizes').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.size'); if (!b) return; g.querySelectorAll('.size').forEach(x => x.classList.toggle('on', x === b)); }));
+  document.querySelectorAll('.opts').forEach(g => g.addEventListener('click', e => { const o = e.target.closest('.opt:not(.soon)'); if (!o) return; g.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === o)); }));
+})();
+</script>
+</body>
+</html>
