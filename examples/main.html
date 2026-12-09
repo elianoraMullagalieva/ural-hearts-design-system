@@ -37,8 +37,28 @@
     <nav><a class="on" href="#">Поездки</a><a href="#">Мероприятия</a><a href="#">Гидроциклы</a><a href="#">Мерч</a><a href="#">О клубе</a><a href="#">Отзывы</a></nav>
     <div class="soc"><a href="#" aria-label="Telegram"><svg class="ico"><use href="#i-tg"/></svg></a><a href="#" aria-label="MAX"><svg class="ico"><use href="#i-max"/></svg></a></div>
     <a class="btn btn-main btn-sm" href="#">Связаться с Катей</a>
+    <button class="icon-btn burger" type="button" aria-label="Открыть меню" aria-controls="mnav" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
   </div>
 </header>
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Меню">
+  <div class="wrap top"><a class="logo" href="#"><img src="../assets/brand/logo-header.svg" alt="Ural Hearts"></a><button class="icon-btn" type="button" data-close aria-label="Закрыть меню"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="wrap bd">
+    <nav><a class="on" href="#">Поездки</a><a href="#">Мероприятия</a><a href="#">Гидроциклы</a><a href="#">Мерч</a><a href="#">О клубе</a><a href="#">Отзывы</a></nav>
+    <a class="btn btn-main" href="#">Связаться с Катей</a>
+    <div class="row"><a class="btn btn-ghost" href="#"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a><a class="btn btn-ghost" href="#"><svg class="ico"><use href="#i-max"/></svg>MAX</a></div>
+  </div>
+</div>
+<script>
+(() => {
+  const m = document.getElementById('mnav'), b = document.querySelector('.hdr .burger'), h = document.documentElement;
+  const set = o => { m.classList.toggle('open', o); h.classList.toggle('menu-open', o); b.setAttribute('aria-expanded', o); if (o) m.querySelector('[data-close]').focus(); else b.focus(); };
+  b.addEventListener('click', () => set(true));
+  m.querySelector('[data-close]').addEventListener('click', () => set(false));
+  m.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) set(false); });
+  matchMedia('(min-width:1101px)').addEventListener('change', e => { if (e.matches) set(false); });
+})();
+</script>
 
 <main class="wrap">
   <section class="hero" style="margin-top:20px">
@@ -54,7 +74,7 @@
   <section class="sec">
     <div class="sh"><div><h2 class="h2">Поездки клуба</h2><p class="lead">Клуб предпринимателей и руководителей, которые выбираются в дикие места России вместе.</p></div></div>
     <div class="chips"><span class="chip on">Все</span><span class="chip">Снегоходные</span><span class="chip">Гидроциклы</span><span class="chip">Квадротуры</span><span class="chip">Бизнес-мероприятия</span><span class="chip">Активные мероприятия</span><span class="chip">Экспедиции</span><span class="chip">Рыбалка</span></div>
-    <div class="grid">
+    <div class="grid swipe">
       <a class="card" href="#"><div class="ph"><img src="../assets/img/sheregesh-ride-1.jpg" alt=""><span class="tag">Снегоходы</span></div><div class="bd"><span class="cap">22–25 января 2027</span><h3 class="h3">Флагманский Шерегеш</h3><p>Флагман на горе Зелёная: склон, горные снегоходы, баня и общий стол.</p><span class="link-ar">Подробнее<svg class="ar"><use href="#ar"/></svg></span></div></a>
       <a class="card" href="#"><div class="ph"><img src="../assets/img/card-manpupuner.jpg" alt=""><span class="tag">Снегоходы</span></div><div class="bd"><span class="cap">Март 2027</span><h3 class="h3">Плато Маньпупунёр</h3><p>Утилитарные снегоходы к семи столбам выветривания, одному из семи чудес России.</p><span class="link-ar">Записаться<svg class="ar"><use href="#ar"/></svg></span></div></a>
       <a class="card" href="#"><div class="ph"><img src="../assets/img/toast.jpg" alt=""><span class="tag">Бизнес</span></div><div class="bd"><span class="cap">Июнь 2027</span><h3 class="h3">Российско-китайский саммит</h3><p>Неформальная встреча с китайскими партнёрами по ГМК, строительству, энергетике и финансам.</p><span class="link-ar">Записаться<svg class="ar"><use href="#ar"/></svg></span></div></a>

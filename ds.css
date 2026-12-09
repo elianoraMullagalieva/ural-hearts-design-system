@@ -37,7 +37,7 @@
   --h-ctl:48px;          /* высота кнопок и полей */
   --h-chip:40px;
   --gap:16px;
-  --gut:clamp(16px,calc(6px + 2.4vw),56px);
+  --gut:clamp(16px,3.65vw,70px);   /* поля: 70 px на 1920, 16 px на телефоне */
   --sec:clamp(48px,7vh,96px);
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -48,7 +48,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-body)/1.5
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 h1,h2,h3,h4,p{margin:0}
-.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.wrap{max-width:2400px;margin:0 auto;padding:0 var(--gut)}
 .cap{font-size:var(--fs-cap);letter-spacing:var(--tr-cap);line-height:1.45;color:var(--muted)}
 .lead{font-size:var(--fs-lead);line-height:1.5;color:var(--muted);max-width:560px}
 .h1{font-size:var(--fs-h1);line-height:1.02;letter-spacing:var(--tr-h);font-weight:700}
@@ -90,7 +90,7 @@ h1,h2,h3,h4,p{margin:0}
 .soc a:hover img{filter:none;opacity:1}
 
 /* первый экран */
-.hero{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:clamp(440px,62vh,640px);display:flex;align-items:flex-end;isolation:isolate}
+.hero{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:clamp(440px,66vh,760px);display:flex;align-items:flex-end;isolation:isolate}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25) 55%,rgba(0,0,0,0)),linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 45%)}
 .hero .in{padding:clamp(24px,4vw,56px);max-width:720px}
@@ -246,7 +246,7 @@ h1,h2,h3,h4,p{margin:0}
 /* фирменная линия-пульс (из брендбука) как разделитель */
 .pulse{display:block;height:18px;width:120px;background:url(assets/brand/pulse-orange.svg) left center/auto 100% no-repeat}
 
-/* мобильное меню (выезжает справа) */
+/* мобильное меню: образец карточкой (рабочая версия .mnav ниже) */
 .drawer{background:var(--surface);border-radius:var(--r-lg);padding:20px;width:320px;max-width:100%;display:flex;flex-direction:column;gap:22px}
 .drawer .top{display:flex;justify-content:space-between;align-items:center}
 .drawer nav{display:grid;gap:4px}
@@ -261,3 +261,41 @@ h1,h2,h3,h4,p{margin:0}
 
 @media (max-width:1100px){.route{grid-template-columns:1fr}.route .ph{min-height:300px}}
 @media (max-width:640px){.stats{grid-template-columns:repeat(3,1fr)}}
+
+/* =========================== v1.2: ширина и мобильное меню =========================== */
+/* кнопка меню в шапке: появляется, когда прячется навигация */
+.hdr .burger{display:none;cursor:pointer}
+.hdr .burger .ico{width:22px;height:22px}
+
+/* мобильное меню на весь экран */
+.mnav{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+.mnav.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s}
+.mnav .top{display:flex;align-items:center;justify-content:space-between;height:72px;border-bottom:1px solid var(--line)}
+.mnav .top img{height:26px;width:auto}
+.mnav .bd{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:28px;padding-top:12px;padding-bottom:32px}
+.mnav nav{display:grid}
+.mnav nav a{font-size:var(--fs-h2);font-weight:700;letter-spacing:var(--tr-h2);line-height:1.1;padding:14px 0;border-bottom:1px solid var(--line)}
+.mnav>.wrap{width:100%}
+.mnav nav a{display:flex;align-items:center;justify-content:space-between}
+.mnav nav a.on:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--orange);flex:none}
+.mnav .btn-main{width:100%}
+.mnav .row{display:flex;gap:10px}
+.mnav .row .btn{flex:1}
+html.menu-open{overflow:hidden}
+
+/* карточки свайпом на телефоне: модификатор .grid.swipe */
+@media (max-width:1100px){
+  .hdr .burger{display:grid}
+  .hdr .logo{margin-right:auto}
+}
+@media (max-width:640px){
+  .hdr .wrap{gap:10px;height:64px}
+  .hdr .logo img{height:22px}
+  .hdr .btn-sm{padding:0 14px;height:40px}
+  .hdr .burger{width:40px;height:40px}
+  .mnav .top{height:64px}
+  .mnav .top img{height:22px}
+  .grid.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 4px;scroll-padding:0 var(--gut);scrollbar-width:none}
+  .grid.swipe::-webkit-scrollbar{display:none}
+  .grid.swipe>.card{flex:0 0 82%;scroll-snap-align:start}
+}
