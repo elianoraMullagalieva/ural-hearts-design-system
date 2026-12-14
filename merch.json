@@ -1,0 +1,53 @@
+[
+  {
+    "id": "coat",
+    "name": "Зимний тёплый плащ",
+    "desc": "Удобный плащ от Drangfly, доработанный по нашему опыту зимних экспедиций. Комфортен и в 0, и в −30. Брендирование с личной фамилией.",
+    "amount": 80000,
+    "priceLabel": "80 000 ₽",
+    "photos": [
+      "photos/merch/merch-01.jpg"
+    ]
+  },
+  {
+    "id": "sweater",
+    "name": "Кофта с длинными рукавами",
+    "desc": "Удобная для ношения во время поездок.",
+    "amount": 6000,
+    "priceLabel": "6 000 ₽",
+    "photos": [
+      "photos/merch/merch-03.jpg"
+    ]
+  },
+  {
+    "id": "hoodie",
+    "name": "Серая толстовка",
+    "desc": "Универсальная, удобная, обнимает вас и греет в любую погоду.",
+    "amount": 9000,
+    "priceLabel": "9 000 ₽",
+    "photos": [
+      "photos/merch/merch-04.jpg"
+    ]
+  },
+  {
+    "id": "hat",
+    "name": "Зимняя шапка",
+    "desc": "Как BRP — только лучше: не растягивается, греет и сидит лучше.",
+    "amount": 3000,
+    "priceLabel": "3 000 ₽",
+    "photos": [
+      "photos/merch/merch-05.jpg"
+    ]
+  },
+  {
+    "id": "vest",
+    "name": "Оранжевая жилетка",
+    "desc": "Идеальна для межсезонья поверх кофты или толстовки.",
+    "amount": null,
+    "priceLabel": "Цена по запросу",
+    "photos": [
+      "photos/merch/merch-06.jpg",
+      "photos/merch/merch-07.jpg"
+    ]
+  }
+]
