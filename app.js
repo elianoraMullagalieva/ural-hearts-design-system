@@ -60,6 +60,16 @@ const imgSrc = v => {
   if (sitePhoto.test(v)) return siteRoot(v) + '?v=' + photoRev;
   return '';
 };
+// Карточки и галереи берут копию 800 px (scripts/make-thumbs.mjs), оригинал — только если экрану нужно больше.
+const CARD_SIZES = '(max-width: 700px) 92vw, 360px';
+const thumbOf = src => {
+  const m = /^\/photos\/((?:[a-z0-9-]+\/)*[a-z0-9-]+)\.(?:jpe?g|png|webp)(\?[^"]*)?$/i.exec(src);
+  return m && !m[1].startsWith('reviews/') ? `/photos/_thumbs/${m[1]}.jpg${m[2] || ''}` : '';
+};
+const srcAttrs = src => {
+  const thumb = thumbOf(src);
+  return thumb ? `src="${thumb}" srcset="${thumb} 800w, ${src} 1600w" sizes="${CARD_SIZES}"` : `src="${src}"`;
+};
 let catalog = [], merchItems = [];
 let filter = 'Все', tab = 'trips', openId = null, toastTimer;
 const productById = id => catalog.find(t => t.id === id);
@@ -122,7 +132,7 @@ function ordered() { return [...catalog].sort((a, b) => (b.featured - a.featured
 function art(t, lazy = true) {
   const src = imgSrc(t.image);
   const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : ' decoding="async" fetchpriority="high"';
-  return src ? `<img class="photo" src="${src}" alt="${safe(t.name)}"${lazyAttr}${coverCropStyle(t.id)}>` : `<div class="art-fallback">Фото места добавим</div>`;
+  return src ? `<img class="photo" ${srcAttrs(src)} alt="${safe(t.name)}"${lazyAttr}${coverCropStyle(t.id)}>` : `<div class="art-fallback">Фото места добавим</div>`;
 }
 const tripCategories = ['Снегоходные туры', 'Гидроциклы', 'Квадротуры', 'Бизнес-мероприятия', 'Активные бизнес-мероприятия', 'Экспедиционные туры', 'Трофейные рыбалки'];
 const GENERAL_EVENTS_GROUP = 'Общие мероприятия';
@@ -193,7 +203,7 @@ function hotelCardsHtml() {
   return hotels.map(h => {
     const src = h.image?.startsWith('brand/') ? siteRoot(h.image) : imgSrc(h.image);
     const title = h.url ? `<h3><a class="link" href="${safe(h.url)}" target="_blank" rel="noopener noreferrer">${safe(h.name)} ↗</a></h3>` : `<h3>${safe(h.name)}</h3>`;
-    return `<article class="card"><div class="art">${src ? `<img class="photo" src="${src}" alt="${safe(h.name)}">` : '<div class="art-fallback">Фото отеля добавим</div>'}</div><div class="cardbody"><div class="meta">${safe(h.area)}</div>${title}<p>${safe(h.text)}</p></div></article>`;
+    return `<article class="card"><div class="art">${src ? `<img class="photo" ${srcAttrs(src)} alt="${safe(h.name)}" loading="lazy" decoding="async">` : '<div class="art-fallback">Фото отеля добавим</div>'}</div><div class="cardbody"><div class="meta">${safe(h.area)}</div>${title}<p>${safe(h.text)}</p></div></article>`;
   }).join('');
 }
 function foundersAboutHtml() {
@@ -454,7 +464,7 @@ function renderTripPage(t) {
     ${(t.packing || []).length ? `<h2>Что взять с собой</h2><ul class="items">${t.packing.map(s => `<li>${safe(s)}</li>`).join('')}</ul>` : ''}
     ${t.flights ? `<h2>Как добраться</h2><p>${safe(t.flights)}</p>` : ''}
     ${t.videos?.length ? `<h2>Видео</h2><div class="clips">${clipsOf(t)}</div>` : ''}
-    ${photos.length ? `<h2>Фотографии</h2><div class="gallery grid">${photos.map((p, i) => `<img class="photo" src="${p}" alt="${safe(t.name)}"${i ? ' loading="lazy" decoding="async"' : ' decoding="async"'}${i === 0 ? coverCropStyle(t.id) : ''}>`).join('')}</div>` : ''}
+    ${photos.length ? `<h2>Фотографии</h2><div class="gallery grid">${photos.map((p, i) => `<img class="photo" ${srcAttrs(p)} alt="${safe(t.name)}"${i ? ' loading="lazy" decoding="async"' : ' decoding="async"'}${i === 0 ? coverCropStyle(t.id) : ''}>`).join('')}</div>` : ''}
     ${(t.reviews || []).length ? `<h2>Отзывы</h2>${t.reviews.map(r => `<p><b>${safe(r.author)}</b><br>${safe(r.text)}</p>`).join('')}` : ''}
     <div class="actions">${tripAction(t)}</div>${bookingPolicyHtml(true)}${tripKatyaPanelHtml(t)}</article>`;
 }
@@ -547,6 +557,17 @@ function renderHome() {
     + `<section class="home-section reviews-band" id="home-reviews" aria-labelledby="reviews-home-heading">${reviewsSectionHtml()}</section>`
     + homeFootnotesHtml();
 }
+// Фоновое видео главной не крутится, пока его не видно: прокрутка ниже не тратит силы на декодирование.
+let heroVideoObserver = null;
+function wireHeroVideo() {
+  heroVideoObserver?.disconnect();
+  const video = /** @type {HTMLVideoElement | null} */ (main.querySelector('.hero-video'));
+  if (!video || !('IntersectionObserver' in window)) return;
+  heroVideoObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) video.play().catch(() => {}); else video.pause();
+  });
+  heroVideoObserver.observe(video);
+}
 function render() {
   document.querySelectorAll('nav [data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (openId && productById(openId)) {
@@ -557,6 +578,7 @@ function render() {
     if (!HOME_TABS.has(tab)) tab = 'trips';
     renderHome();
     wireHomeNavSpy();
+    wireHeroVideo();
   }
   renderPartners(false);
   renderReviewsHome(false);
