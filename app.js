@@ -18,7 +18,7 @@ function phoneDigitsOk(raw) {
 }
 const $ = q => document.querySelector(q);
 const main = $('#main'), dlg = $('#dialog');
-const photoRev = '20261125m';
+const photoRev = '20261216p';
 const siteRoot = p => {
   if (!p) return '';
   if (/^https?:\/\//i.test(p) || p.startsWith('//') || p.startsWith('/')) return p;
@@ -178,7 +178,7 @@ const partners = [
   {name:'Шатуны96', logo:'brand/partners/shaty96-logo.png', text:'Экстрим-клуб из Ивделя: снегоходные и квадро-маршруты по Северному Уралу, база и гиды для зимних программ клуба.'},
   {name:'УГМК-Застройщик', logo:'brand/partners/ugmk-logo.svg', text:'Девелопер жилых и городских проектов группы УГМК: партнёр по инфраструктуре и площадкам в регионе присутствия.'},
   {name:'Рестораны Ивана Печерского', logo:'brand/partners/pecherskiy-logo.svg', text:'Сеть ресторанов с авторской кухней: культ общего стола, банкеты и кейтеринг на мероприятиях сообщества.'},
-  {name:'SledeXT', logo:'brand/partners/slede-xt-logo.svg', text:'Туры на гидроциклах: техника, сопровождение и маршруты по воде — партнёр продуктов Ural Hearts на Чусовой и других реках.'},
+  {name:'SledeXT', logo:'brand/partners/sledext-logo.png', text:'Туры на гидроциклах: техника, сопровождение и маршруты по воде — партнёр продуктов Ural Hearts на Чусовой и других реках.'},
   {name:'Moneymatika', logo:'brand/partners/moneymatika-logo.png', text:'Финансовые и бизнес-сервисы для предпринимателей: консультации и сопровождение решений для участников клуба.'},
   {name:'Твой личный Ювелир (Екатеринбург)', logo:'brand/partners/yuvelir-logo.svg', text:'Ювелирная мастерская: изделия на заказ и партнёрские подарки для гостей URAL HEARTS.'},
   {name:'Панарктикстар', logo:'brand/partners/panarcticstar-logo.png', text:'Оператор северных и арктических направлений: круизы и экспедиции для расширения маршрутной линейки клуба.'},
