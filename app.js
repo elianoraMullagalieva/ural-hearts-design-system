@@ -91,7 +91,8 @@ function scrollHomeSection(name, smooth = true) {
 function wireHomeNavSpy() {
   if (homeNavObserver) homeNavObserver.disconnect();
   if (openId) return;
-  if (window.scrollY < 80 && tab !== 'trips') {
+  // вверху страницы подсвечиваем «Поездки», если только сейчас не прокручиваем к выбранному разделу
+  if (window.scrollY < 80 && tab !== 'trips' && !homeScrollAfterRender) {
     tab = 'trips';
     document.querySelectorAll('nav [data-tab]').forEach(b => {
       const on = b.dataset.tab === 'trips';
@@ -117,6 +118,7 @@ function wireHomeNavSpy() {
   sections.forEach(s => homeNavObserver.observe(s));
 }
 let homeScrollAfterRender = null;
+let homeScrollInstant = false;
 function go(v) {
   tab = v; openId = null; shut();
   if (HOME_TABS.has(v)) {
@@ -550,7 +552,11 @@ function applySpaRoute() {
   const m = /^\/trips\/([a-z0-9-]+)$/.exec(path);
   if (m) { openId = m[1]; tab = 'trips'; return; }
   const hash = location.hash.slice(1);
-  if (HOME_TABS.has(hash)) tab = hash;
+  if (HOME_TABS.has(hash)) {
+    tab = hash;
+    // прямая ссылка на раздел (uralhearts.ru/#reviews) открывается сразу на нём
+    if (hash !== 'trips') { homeScrollAfterRender = hash; homeScrollInstant = true; }
+  }
 }
 function renderHome() {
   main.innerHTML = `<section class="home-section" id="home-trips" aria-label="Поездки">${tripsSectionHtml()}</section>`
@@ -650,10 +656,10 @@ function render() {
   }
   renderPartners(false);
   renderReviewsHome(false);
-  const scrollTo = homeScrollAfterRender;
-  homeScrollAfterRender = null;
+  const scrollTo = homeScrollAfterRender, instant = homeScrollInstant;
+  homeScrollAfterRender = null; homeScrollInstant = false;
   if (scrollTo && HOME_TABS.has(scrollTo)) {
-    requestAnimationFrame(() => scrollHomeSection(scrollTo, scrollTo !== 'trips' || window.scrollY > 80));
+    requestAnimationFrame(() => scrollHomeSection(scrollTo, !instant && (scrollTo !== 'trips' || window.scrollY > 80)));
   }
 }
 document.addEventListener('click', e => {
