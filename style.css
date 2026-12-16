@@ -536,3 +536,22 @@ main .partners-band,main .reviews-band{max-width:none;padding-left:0;padding-rig
 /* страница поездки: под заголовком раздела всегда 16 px, независимо от того, что идёт следом (правка 14.12) */
 .sheet h2:not(.jetski-aside-title){margin-bottom:var(--sub-gap)}
 .sheet h2:not(.jetski-aside-title)+*{margin-top:0}
+
+/* просмотр фото галереи на весь экран (правка 16.12) */
+[data-lightbox-photo]{cursor:zoom-in}
+[data-lightbox-photo]:focus-visible{outline:2px solid #f6931e;outline-offset:2px}
+html.lightbox-open{overflow:hidden}
+.lightbox{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden}
+.lightbox::backdrop{background:#0a0a0af7}
+.lightbox{--lb-top:clamp(56px,7vh,72px);--lb-bottom:clamp(56px,7vh,72px);--lb-side:clamp(12px,7vw,96px)}
+.lightbox-stage{display:grid;place-items:center;width:100%;height:100%;margin:0;padding:var(--lb-top) var(--lb-side) var(--lb-bottom);box-sizing:border-box;touch-action:pan-y}
+.lightbox-img{display:block;max-width:calc(100vw - 2 * var(--lb-side));max-height:calc(100dvh - var(--lb-top) - var(--lb-bottom));width:auto;height:auto;object-fit:contain;border-radius:4px;filter:saturate(.9) contrast(1.05) brightness(.97);user-select:none;-webkit-user-drag:none}
+.lightbox-count{position:absolute;left:50%;bottom:clamp(14px,3vh,24px);transform:translateX(-50%);margin:0;color:#cfcfcf;font-size:14px;font-variant-numeric:tabular-nums}
+.lightbox-btn{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #f6931e;border-radius:50%;background:#141414e6;color:#f6931e;font-size:24px;line-height:1;cursor:pointer}
+.lightbox-btn:hover,.lightbox-btn:focus-visible{background:#f6931e;color:#111;outline:none}
+.lightbox-close{top:clamp(10px,2vh,18px);right:clamp(10px,2vw,18px)}
+.lightbox-prev,.lightbox-next{top:50%;transform:translateY(-50%)}
+.lightbox-prev{left:clamp(8px,2vw,24px)}
+.lightbox-next{right:clamp(8px,2vw,24px)}
+.lightbox-single .lightbox-prev,.lightbox-single .lightbox-next{display:none}
+@media (max-width:700px){.lightbox{--lb-top:64px;--lb-bottom:80px;--lb-side:12px}.lightbox-count{bottom:28px}.lightbox-prev,.lightbox-next{top:auto;bottom:14px;transform:none}.lightbox-prev{left:14px}.lightbox-next{right:14px}}

@@ -268,7 +268,7 @@
             <footer class="jetski-footnote"><p class="notes">При подтверждении брони — предоплата <b>30%</b>. В будни дополнительно −15% к тарифу. Не публичная оферта.</p></footer>
           </form>
 
-          ${gallery.length ? `<h2>Ещё фото</h2><div class="gallery grid jetski-gallery">${gallery.map((p, i) => `<img class="photo jetski-gallery-photo jetski-gallery-photo-${i % 5}" src="${h(p)}" alt="">`).join('')}</div>` : ''}
+          ${gallery.length ? `<h2>Ещё фото</h2><div class="gallery grid jetski-gallery">${gallery.map((p, i) => `<img class="photo jetski-gallery-photo jetski-gallery-photo-${i % 5}" src="${h(p)}" alt="Туры на гидроциклах по Чусовой — фото ${i + 1}" tabindex="0" role="button" aria-haspopup="dialog" data-lightbox-photo>`).join('')}</div>` : ''}
 
           ${howToHtml()}
 

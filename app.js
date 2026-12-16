@@ -68,8 +68,10 @@ const thumbOf = src => {
 };
 const srcAttrs = src => {
   const thumb = thumbOf(src);
-  return thumb ? `src="${thumb}" srcset="${thumb} 800w, ${src} 1600w" sizes="${CARD_SIZES}"` : `src="${src}"`;
+  return thumb ? `src="${thumb}" srcset="${thumb} 800w, ${src} 1600w" sizes="${CARD_SIZES}" data-full="${src}"` : `src="${src}"`;
 };
+// Фото галерей открываются на весь экран: нажатие, Enter или пробел.
+const LIGHTBOX_ATTRS = 'tabindex="0" role="button" aria-haspopup="dialog" data-lightbox-photo';
 let catalog = [], merchItems = [];
 let filter = 'Все', tab = 'trips', openId = null, toastTimer;
 const productById = id => catalog.find(t => t.id === id);
@@ -464,7 +466,7 @@ function renderTripPage(t) {
     ${(t.packing || []).length ? `<h2>Что взять с собой</h2><ul class="items">${t.packing.map(s => `<li>${safe(s)}</li>`).join('')}</ul>` : ''}
     ${t.flights ? `<h2>Как добраться</h2><p>${safe(t.flights)}</p>` : ''}
     ${t.videos?.length ? `<h2>Видео</h2><div class="clips">${clipsOf(t)}</div>` : ''}
-    ${photos.length ? `<h2>Фотографии</h2><div class="gallery grid">${photos.map((p, i) => `<img class="photo" ${srcAttrs(p)} alt="${safe(t.name)}"${i ? ' loading="lazy" decoding="async"' : ' decoding="async"'}${i === 0 ? coverCropStyle(t.id) : ''}>`).join('')}</div>` : ''}
+    ${photos.length ? `<h2>Фотографии</h2><div class="gallery grid">${photos.map((p, i) => `<img class="photo" ${srcAttrs(p)} ${LIGHTBOX_ATTRS} alt="${safe(t.name)}"${i ? ' loading="lazy" decoding="async"' : ' decoding="async"'}${i === 0 ? coverCropStyle(t.id) : ''}>`).join('')}</div>` : ''}
     ${(t.reviews || []).length ? `<h2>Отзывы</h2>${t.reviews.map(r => `<p><b>${safe(r.author)}</b><br>${safe(r.text)}</p>`).join('')}` : ''}
     <div class="actions">${tripAction(t)}</div>${bookingPolicyHtml(true)}${tripKatyaPanelHtml(t)}</article>`;
 }
@@ -557,6 +559,68 @@ function renderHome() {
     + `<section class="home-section reviews-band" id="home-reviews" aria-labelledby="reviews-home-heading">${reviewsSectionHtml()}</section>`
     + homeFootnotesHtml();
 }
+// Просмотр фото галереи на весь экран: стрелки, свайп, счётчик, закрытие по Esc, крестику или фону.
+const lightbox = {dialog: /** @type {HTMLDialogElement | null} */ (null), photos: /** @type {string[]} */ ([]), alt: '', index: 0};
+function lightboxDialog() {
+  if (lightbox.dialog) return lightbox.dialog;
+  const d = document.createElement('dialog');
+  d.className = 'lightbox';
+  d.setAttribute('aria-label', 'Просмотр фото');
+  d.innerHTML = '<figure class="lightbox-stage"><img class="lightbox-img" alt=""></figure>'
+    + '<p class="lightbox-count" aria-live="polite"></p>'
+    + '<button type="button" class="lightbox-btn lightbox-close" data-lightbox="close" aria-label="Закрыть">×</button>'
+    + '<button type="button" class="lightbox-btn lightbox-prev" data-lightbox="prev" aria-label="Предыдущее фото">‹</button>'
+    + '<button type="button" class="lightbox-btn lightbox-next" data-lightbox="next" aria-label="Следующее фото">›</button>';
+  d.addEventListener('click', e => {
+    const act = /** @type {HTMLElement} */ (e.target).closest('[data-lightbox]')?.getAttribute('data-lightbox');
+    if (act === 'prev' || act === 'next') showLightboxPhoto(lightbox.index + (act === 'next' ? 1 : -1));
+    // крестик или нажатие мимо фото и кнопок
+    else if (act === 'close' || !/** @type {HTMLElement} */ (e.target).closest('.lightbox-img, .lightbox-btn')) d.close();
+  });
+  d.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); showLightboxPhoto(lightbox.index + (e.key === 'ArrowRight' ? 1 : -1)); }
+  });
+  let startX = 0, startY = 0;
+  d.addEventListener('pointerdown', e => { startX = e.clientX; startY = e.clientY; });
+  d.addEventListener('pointerup', e => {
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (e.pointerType !== 'mouse' && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showLightboxPhoto(lightbox.index + (dx < 0 ? 1 : -1));
+  });
+  d.addEventListener('close', () => document.documentElement.classList.remove('lightbox-open'));
+  document.body.append(d);
+  lightbox.dialog = d;
+  return d;
+}
+function showLightboxPhoto(index) {
+  const d = lightboxDialog(), n = lightbox.photos.length;
+  lightbox.index = (index + n) % n;
+  const img = /** @type {HTMLImageElement} */ (d.querySelector('.lightbox-img'));
+  img.src = lightbox.photos[lightbox.index];
+  img.alt = lightbox.alt;
+  /** @type {HTMLElement} */ (d.querySelector('.lightbox-count')).textContent = n > 1 ? `${lightbox.index + 1} / ${n}` : '';
+  d.classList.toggle('lightbox-single', n < 2);
+  // соседние фото грузим заранее, чтобы листание было мгновенным
+  if (n > 1) [1, -1].forEach(step => { new Image().src = lightbox.photos[(lightbox.index + step + n) % n]; });
+}
+/** @param {HTMLImageElement} photo */
+function openLightbox(photo) {
+  const all = /** @type {HTMLImageElement[]} */ ([...photo.closest('.gallery').querySelectorAll('[data-lightbox-photo]')]);
+  lightbox.photos = all.map(img => img.dataset.full || img.currentSrc || img.src);
+  lightbox.alt = photo.alt;
+  const d = lightboxDialog();
+  showLightboxPhoto(all.indexOf(photo));
+  document.documentElement.classList.add('lightbox-open');
+  if (!d.open) d.showModal();
+}
+document.addEventListener('click', e => {
+  const photo = /** @type {HTMLElement} */ (e.target).closest('[data-lightbox-photo]');
+  if (photo) openLightbox(/** @type {HTMLImageElement} */ (photo));
+});
+document.addEventListener('keydown', e => {
+  const photo = /** @type {HTMLElement} */ (e.target).closest?.('[data-lightbox-photo]');
+  if (photo && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLightbox(/** @type {HTMLImageElement} */ (photo)); }
+});
+
 // Фоновое видео главной не крутится, пока его не видно: прокрутка ниже не тратит силы на декодирование.
 let heroVideoObserver = null;
 function wireHeroVideo() {
