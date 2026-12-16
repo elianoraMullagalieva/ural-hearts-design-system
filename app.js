@@ -64,7 +64,7 @@ const imgSrc = v => {
 const CARD_SIZES = '(max-width: 700px) 92vw, 360px';
 const thumbOf = src => {
   const m = /^\/photos\/((?:[a-z0-9-]+\/)*[a-z0-9-]+)\.(?:jpe?g|png|webp)(\?[^"]*)?$/i.exec(src);
-  return m && !m[1].startsWith('reviews/') ? `/photos/_thumbs/${m[1]}.jpg${m[2] || ''}` : '';
+  return m ? `/photos/_thumbs/${m[1]}.jpg${m[2] || ''}` : '';
 };
 const srcAttrs = src => {
   const thumb = thumbOf(src);
@@ -220,23 +220,27 @@ function renderPartners(show = true) {
   el.hidden = false;
   el.innerHTML = `<div class="subhead"><h2 id="partners-heading">Наши партнёры</h2></div>${partnersGridHtml()}`;
 }
-const reviewShots = [
-  {src:'photos/reviews/review-01.png', text:'Спасибо всем. Мы долетели до Питера. Хочу сказать большое спасибо за эмоции, впечатления, компанию, нереально вкусную еду и напитки. Всё было очень качественно организовано. Спасибо Никита и Катя за возможность и отношение — вы крутые.'},
-  {src:'photos/reviews/review-02.png', text:'После Дятлова: Никита и Катя — огромные молодцы. Организация без проволочек, все туда-обратно вовремя. Формат на 4 дня, тайга, квадро без лишнего экстрима, уровень сервиса зашкаливает — повара, бани на привалах. Отличный вариант забыть о работе в премиум-туризме.'},
-  {src:'photos/reviews/review-03.png', text:'Да, это было реально круто: рыба в машине, алкобус, лось на сене, сырники в глуши, дорога на перевал, кипящая Росомаха и горячий руль, пробитое колесо и чудесный борщ, баня и пельмени.'},
-  {src:'photos/reviews/review-04.png', text:'Побывать на перевале было моей мечтой — и она реализовалась красиво, подготовленно и в душевной компании. Огромное спасибо Екатерине и Никите. Всё было шикарно.'},
-  {src:'photos/reviews/review-05.png', text:'Катя, Никита, вам огромное спасибо! Это была крутая поездка! Вы — суперпрофессионалы!'}
+// Отзывы гостей — дословно из сообщений в чатах (присланы клубом 16.12). Текстом, а не картинкой: чётко на любом экране.
+const guestReviews = [
+  {text:'Спасибо всем. Мы долетели до Питера. Хочу сказать большое спасибо за эмоции, впечатления, компанию нереально вкусную еду и напитки). Все было очень качественно организовано!! Спасибо Никита и Катя, за возможность и отношение , вы крутые !!!'},
+  {text:'ребята, вот что хочется сказать после Дятлова:\nво-первых, вы @Nesuhov @ekaterina_toloknova_Ural_hearts огромные молодцы. Затащить организацию такого мероприятия вообще без каких-либо проволочек, привезти всех туда-обратно вовремя - это высокий класс, тем более всего лишь для второго раза.\nдальше, для тех, кто выбирает ехать или нет: формат отличный - всего 4 дня, декорации меняются быстро, все интенсивно и без проседаний. Путь туда убойно красивый, тайга at its best. Подъем на квадриках спокойный, экстрима нет. Ну и в целом уровень люксовости всего зашкаливает: кормят повара, бани на каждом привале, как будто в шале приехал.\nВ общем хороший вариант на 4 дня забыть о работе для любителей премиум туризма, где не надо ставить палатки и мыть свою посуду'},
+  {reply:{author:'Екатерина Толокнова - URAL HEARTS', text:'Всем спасибо, ребят огромное! П…'}, text:'Да, это было реально круто!!\nРыба в машине, алкобус, лось на сене, сырники в глуши, дорога на перевал, кипящая Росомаха и горяченный руль, пробитое колесо и чудесный борщ, баня и пельмени!!!'},
+  {text:'Друзья, побывать на перевале было моим желаниям с тех пор, как я однажды прочитала про эту историю.\n\nТо, что оно (желание 😎), может быть реализовано таким красивым, подготовленным и интересным образом еще и в такой душевной компании- я даже на думала 🤩\n\nОгромное спасибо @ekaterina_toloknova_Ural_hearts и @Nesuhov\nВсе было шикарно!'},
+  {text:'Катя, Никита, вам огромное спасибо! Это была крутая поездка! Вы - супер профессионалы! С меня хлеб 😉'},
+  {text:'Катя, спасибо тебе и всей твоей команде! Работали на тоненького в экстремальных условиях, приближенным к боевым. У нас все получилось и я очень рад тому, что ты всегда нам помогала и будучи на приличном расстоянии, твое присутствие ощущалось всегда! Словами не передать всю мою, нашу благодарность!🙏'},
+  {text:'Всем огромное спасибо!\nВсе было великолепно! Рад знакомству! Катя и Никита, все было прекрасно! 👍🤝'},
+  {text:'Это было незабываемо и останется в памяти на всю жизнь 🏕️🍾🇷🇺\n\nОгромное спасибо @ekaterina_toloknova_Ural_hearts и @Nesuhov'}
 ];
-function reviewShotSrc(file) { return imgSrc(file) || siteRoot(file) + '?v=' + photoRev; }
+const reviewTextHtml = text => safe(text).replace(/@[A-Za-z0-9_]+/g, m => `<span class="review-mention">${m}</span>`);
 function reviewsCarouselHtml() {
-  const slides = reviewShots.map(r => `<figure class="review-slide carousel-slide"><img class="review-shot photo" src="${reviewShotSrc(r.src)}" alt="${safe(r.text.slice(0, 180))}" loading="lazy" decoding="async"><figcaption class="sr-only">${safe(r.text)}</figcaption></figure>`).join('');
+  const slides = guestReviews.map((r, i) => `<figure class="review-slide carousel-slide" aria-label="Отзыв ${i + 1} из ${guestReviews.length}"><blockquote class="review-bubble${r.text.length > 600 ? ' review-bubble--long' : ''}">${r.reply ? `<p class="review-reply"><b>${safe(r.reply.author)}</b><span>${safe(r.reply.text)}</span></p>` : ''}<p class="review-text">${reviewTextHtml(r.text)}</p></blockquote></figure>`).join('');
   return `<div class="reviews-carousel"><button type="button" class="carousel-btn review-nav" data-carousel-prev aria-label="Предыдущий отзыв">‹</button><div class="carousel-track review-track" tabindex="0">${slides}</div><button type="button" class="carousel-btn review-nav" data-carousel-next aria-label="Следующий отзыв">›</button></div>`;
 }
 function renderReviewsHome(show = true) {
   const el = $('#reviews-home'); if (!el) return;
   if (!show) { el.innerHTML = ''; el.hidden = true; return; }
   el.hidden = false;
-  el.innerHTML = `<div class="subhead reviews-head"><h2 id="reviews-home-heading">О нас говорят</h2></div>${reviewsCarouselHtml()}<p class="notes reviews-foot">Скриншоты сообщений гостей из чатов и мессенджеров.</p>`;
+  el.innerHTML = `<div class="subhead reviews-head"><h2 id="reviews-home-heading">О нас говорят</h2></div>${reviewsCarouselHtml()}<p class="notes reviews-foot">Сообщения гостей из чатов и мессенджеров.</p>`;
 }
 const merchIntro = 'Мы создаём мерч с учётом нашего опыта эксплуатации в турах, сотрудничая только с проверенными производителями и выбирая для вас лучшие ткани, фурнитуру и дизайны для вашего комфорта. Бонусом — члены сообщества всегда могут легко найти друг друга в любой точке мира.';
 const merchPartner = {name:'TORRHET', url:'https://torrhet.ru/', logo:'brand/partners/torrhet-logo.png', text:'Магазин специализированной экипировки для экстремальных туров: Klim, FXR, Finntrail и собственный бренд TORRHET. Партнёр клуба по подбору техники и экипировки на маршруте.'};
@@ -533,7 +537,7 @@ function partnersSectionHtml() {
   return `<div class="subhead"><h2 id="partners-heading">Партнёры</h2></div>${partnersGridHtml()}`;
 }
 function reviewsSectionHtml() {
-  return `<div class="subhead reviews-head"><h2 id="reviews-home-heading">О нас говорят</h2></div>${reviewsCarouselHtml()}<p class="notes reviews-foot">Скриншоты сообщений гостей из чатов и мессенджеров.</p>`;
+  return `<div class="subhead reviews-head"><h2 id="reviews-home-heading">О нас говорят</h2></div>${reviewsCarouselHtml()}<p class="notes reviews-foot">Сообщения гостей из чатов и мессенджеров.</p>`;
 }
 function giftSectionHtml() {
   const photo = imgSrc('photos/gift-certificate.jpg');
