@@ -18,7 +18,7 @@ function phoneDigitsOk(raw) {
 }
 const $ = q => document.querySelector(q);
 const main = $('#main'), dlg = $('#dialog');
-const photoRev = '20261223a';
+const photoRev = '20261223b';
 const siteRoot = p => {
   if (!p) return '';
   if (/^https?:\/\//i.test(p) || p.startsWith('//') || p.startsWith('/')) return p;
@@ -29,7 +29,7 @@ const INQUIRY_TRIPS = new Set(['wild-kitchen', 'venue-rental', 'corp-forums', 'c
 const COVER_CROP = {
   'photos/venue-rental-fire.jpg': 'center 64%',
   'photos/altai-cover.jpg': 'center 66%',
-  'photos/ridder-school-cover.jpg': 'center 54%',
+  'photos/ridder-02.jpg': 'center 14%', 'photos/ridder-school-cover.jpg': 'center 54%',
   'photos/business-dinners-cover.jpg': 'center 72%',
   'photos/wild-kitchen-cover.jpg': 'center 85%',
   'photos/retreats-cover.jpg': 'center 85%'
@@ -185,7 +185,7 @@ const hotels = [
 ];
 const partners = [
   {name:'Шатуны96', logo:'brand/partners/shaty96-logo.png', text:'Экстрим-клуб из Ивделя: снегоходные и квадро-маршруты по Северному Уралу, база и гиды для зимних программ клуба.'},
-  {name:'УГМК-Застройщик', logo:'brand/partners/ugmk-logo.svg', text:'Девелопер жилых и городских проектов группы УГМК: партнёр по инфраструктуре и площадкам в регионе присутствия.'},
+  {name:'УГМК-Застройщик', logo:'brand/partners/ugmk-logo.png', text:'Девелопер жилых и городских проектов группы УГМК: партнёр по инфраструктуре и площадкам в регионе присутствия.'},
   {name:'Рестораны Ивана Печерского', logo:'brand/partners/pecherskiy-logo.svg', text:'Сеть ресторанов с авторской кухней: культ общего стола, банкеты и кейтеринг на мероприятиях сообщества.'},
   {name:'SledeXT', logo:'brand/partners/sledext-logo.png', text:'Туры на гидроциклах: техника, сопровождение и маршруты по воде — партнёр продуктов Ural Hearts на Чусовой и других реках.'},
   {name:'Moneymatika', logo:'brand/partners/moneymatika-logo.png', text:'Финансовые и бизнес-сервисы для предпринимателей: консультации и сопровождение решений для участников клуба.'},
