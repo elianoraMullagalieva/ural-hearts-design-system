@@ -18,16 +18,23 @@ function phoneDigitsOk(raw) {
 }
 const $ = q => document.querySelector(q);
 const main = $('#main'), dlg = $('#dialog');
-const photoRev = '20261216p';
+const photoRev = '20261223a';
 const siteRoot = p => {
   if (!p) return '';
   if (/^https?:\/\//i.test(p) || p.startsWith('//') || p.startsWith('/')) return p;
   return '/' + p.replace(/^\//, '');
 };
-const INQUIRY_TRIPS = new Set(['wild-kitchen', 'venue-rental', 'corp-forums', 'corp-ural-events']);
-/** Вертикальные обложки: смещаем фокус кадра ниже, чтобы стол/площадка не обрезались */
-const COVER_CROP = {'wild-kitchen': 'center 68%', 'venue-rental': 'center 62%'};
-const coverCropStyle = id => (COVER_CROP[id] ? ` style="object-position:${COVER_CROP[id]}"` : '');
+const INQUIRY_TRIPS = new Set(['wild-kitchen', 'venue-rental', 'corp-forums', 'corp-ural-events', 'business-dinners', 'retreats']);
+/** Обложки: где держать главное в широком кадре. Ключ — сам снимок: загрузят в админке другую обложку, и сдвиг не помешает. */
+const COVER_CROP = {
+  'photos/venue-rental-fire.jpg': 'center 64%',
+  'photos/altai-cover.jpg': 'center 66%',
+  'photos/ridder-school-cover.jpg': 'center 54%',
+  'photos/business-dinners-cover.jpg': 'center 72%',
+  'photos/wild-kitchen-cover.jpg': 'center 85%',
+  'photos/retreats-cover.jpg': 'center 85%'
+};
+const coverCropStyle = src => (COVER_CROP[src] ? ` style="object-position:${COVER_CROP[src]}"` : '');
 /** Все действия «к Кате» ведут в её Telegram (ТЗ 03.12, п. 5) */
 const KATYA_TG = 'https://t.me/ekaterina_sukhova_Ural_hearts';
 const KATYA_MAX = 'https://max.ru/+79101332018';
@@ -136,7 +143,7 @@ function ordered() { return [...catalog].sort((a, b) => (b.featured - a.featured
 function art(t, lazy = true) {
   const src = imgSrc(t.image);
   const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : ' decoding="async" fetchpriority="high"';
-  return src ? `<img class="photo" ${srcAttrs(src)} alt="${safe(t.name)}"${lazyAttr}${coverCropStyle(t.id)}>` : `<div class="art-fallback">Фото места добавим</div>`;
+  return src ? `<img class="photo" ${srcAttrs(src)} alt="${safe(t.name)}"${lazyAttr}${coverCropStyle(t.image)}>` : `<div class="art-fallback">Фото места добавим</div>`;
 }
 const tripCategories = ['Снегоходные туры', 'Гидроциклы', 'Квадротуры', 'Бизнес-мероприятия', 'Активные бизнес-мероприятия', 'Экспедиционные туры', 'Трофейные рыбалки'];
 const GENERAL_EVENTS_GROUP = 'Общие мероприятия';
@@ -464,7 +471,7 @@ function renderTripPage(t) {
   const priceLine = tripPricePublicLine(t);
   const facts = [t.dates, t.days ? t.days + ' дн.' : '', t.area, priceLine, ...(t.categories || [])].filter(Boolean);
   main.innerHTML = `<article class="sheet" data-trip="${safe(t.id)}"><button class="link" type="button" data-act="sheet-back">← Все поездки</button>
-    ${photos[0] ? `<div class="sheet-hero"><img class="photo" src="${photos[0]}" alt="${safe(t.name)}" decoding="async" fetchpriority="high"${coverCropStyle(t.id)}></div>` : ''}
+    ${photos[0] ? `<div class="sheet-hero"><img class="photo" src="${photos[0]}" alt="${safe(t.name)}" decoding="async" fetchpriority="high"${coverCropStyle(t.image)}></div>` : ''}
     <div class="facts">${facts.map(f => `<span class="fact">${safe(f)}</span>`).join('')}</div>
     <h1>${safe(t.name)}</h1><p class="lead">${safe(t.desc)}</p>
     ${tripDetailBody(t)}
@@ -472,7 +479,7 @@ function renderTripPage(t) {
     ${(t.packing || []).length ? `<h2>Что взять с собой</h2><ul class="items">${t.packing.map(s => `<li>${safe(s)}</li>`).join('')}</ul>` : ''}
     ${t.flights ? `<h2>Как добраться</h2><p>${safe(t.flights)}</p>` : ''}
     ${t.videos?.length ? `<h2>Видео</h2><div class="clips">${clipsOf(t)}</div>` : ''}
-    ${photos.length ? `<h2>Фотографии</h2><div class="gallery grid">${photos.map((p, i) => `<img class="photo" ${srcAttrs(p)} ${LIGHTBOX_ATTRS} alt="${safe(t.name)}"${i ? ' loading="lazy" decoding="async"' : ' decoding="async"'}${i === 0 ? coverCropStyle(t.id) : ''}>`).join('')}</div>` : ''}
+    ${photos.length ? `<h2>Фотографии</h2><div class="gallery grid">${photos.map((p, i) => `<img class="photo" ${srcAttrs(p)} ${LIGHTBOX_ATTRS} alt="${safe(t.name)}"${i ? ' loading="lazy" decoding="async"' : ' decoding="async"'}${i === 0 ? coverCropStyle(t.image) : ''}>`).join('')}</div>` : ''}
     ${(t.reviews || []).length ? `<h2>Отзывы</h2>${t.reviews.map(r => `<p><b>${safe(r.author)}</b><br>${safe(r.text)}</p>`).join('')}` : ''}
     <div class="actions">${tripAction(t)}</div>${bookingPolicyHtml(true)}${tripKatyaPanelHtml(t)}</article>`;
 }

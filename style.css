@@ -325,7 +325,7 @@ nav button{flex:0 0 auto;min-width:0;padding:0 11px;height:40px;min-height:40px;
 .card-cta{min-height:44px}
 .cardbody{padding:12px 14px 14px}
 .cardbody h3{font-size:18px;margin:4px 0 8px;line-height:1.2}
-.cardbody .card-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px;line-height:1.4}
+.cardbody .card-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none;font-size:13px;line-height:1.4}
 .card-actions .card-cta{width:auto;justify-content:flex-start;min-height:38px}
 .home-section .cards,section.hotels,.partners-grid,.merch-grid,.cards-events,.jetski-home-layout{display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 var(--gut) 10px 0;margin-right:calc(-1 * var(--gut));-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:stretch;width:auto}
 .home-section .cards::-webkit-scrollbar,section.hotels::-webkit-scrollbar,.partners-grid::-webkit-scrollbar,.merch-grid::-webkit-scrollbar,.cards-events::-webkit-scrollbar,.jetski-home-layout::-webkit-scrollbar{display:none}
@@ -386,6 +386,7 @@ input,textarea,select{font-size:16px}
 .split{grid-template-columns:1fr}
 .footer-legal{flex-direction:column;align-items:flex-start}
 .cookie-bar{flex-direction:column;align-items:stretch}
+.cookie-bar p{flex:none}
 .cookie-bar .btn{width:100%;justify-content:center}
 
 }
@@ -433,8 +434,6 @@ input,textarea,select{font-size:16px}
 .jetski-gallery-photo-2{object-position:45% 65%}
 .jetski-gallery-photo-3{object-position:60% 50%}
 .jetski-gallery-photo-4{object-position:55% 70%}
-#wild-kitchen .art img,.sheet[data-trip="wild-kitchen"] .sheet-hero img{object-position:center 68%!important}
-#venue-rental .art img,.sheet[data-trip="venue-rental"] .sheet-hero img{object-position:center 62%!important}
 .events-intro{max-width:72ch;margin:0 0 8px;color:#c8c8c8}
 
 .jetski-home-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}

@@ -489,6 +489,46 @@
     "heroVideo": ""
   },
   {
+    "id": "ridder-school",
+    "name": "Снегоходная школа для новичков",
+    "kind": "Снегоходы",
+    "categories": [
+      "Снегоходные туры"
+    ],
+    "section": "regular",
+    "area": "Риддер, Казахстан",
+    "dates": "По набору группы",
+    "days": 0,
+    "price": null,
+    "booking": "",
+    "desc": "Организованные группы от 4 до 15 человек с обучением в одной из лучших снегоходных школ.",
+    "image": "photos/ridder-school-cover.jpg",
+    "photos": [],
+    "featured": false,
+    "plan": [],
+    "infoSections": [
+      {
+        "heading": "Программа включает в себя",
+        "paragraph": "",
+        "items": [
+          "Проживание",
+          "Трансферы",
+          "Аренда снегоходов",
+          "3 снегоходных дня",
+          "Обучающая программа",
+          "Куча эмоций"
+        ]
+      }
+    ],
+    "activities": [],
+    "packing": [],
+    "flights": "",
+    "reviews": [],
+    "videos": [],
+    "heroVideo": "",
+    "priceFromLabel": "от 450 000 ₽"
+  },
+  {
     "id": "trophy-fishing",
     "name": "Трофейная рыбалка",
     "kind": "Рыбалка",
@@ -637,8 +677,12 @@
     "priceFromLabel": "Смета под локацию и меню",
     "booking": "soon",
     "desc": "Создаём незабываемый гастрономический опыт на вершине горы, на берегу реки или у горного озера — где захотите, для личного или корпоративного события. Локальные поставщики, в том числе дичь, рыба, ягоды и сыры. Команда профессионалов организует всё на Урале, Алтае и в Шерегеше.",
-    "image": "photos/wild-kitchen-01.jpg",
+    "image": "photos/wild-kitchen-cover.jpg",
     "photos": [
+      "photos/wild-kitchen-03.jpg",
+      "photos/wild-kitchen-04.jpg",
+      "photos/wild-kitchen-05.jpg",
+      "photos/wild-kitchen-01.jpg",
       "photos/wild-kitchen-02.jpg"
     ],
     "featured": false,
@@ -678,8 +722,9 @@
     "priceFromLabel": "от 40 000 до 100 000 ₽ за полдня",
     "booking": "soon",
     "desc": "Проведите незабываемое мероприятие на лесном участке со всей необходимой инфраструктурой.",
-    "image": "photos/venue-rental-cover.jpg",
+    "image": "photos/venue-rental-fire.jpg",
     "photos": [
+      "photos/venue-rental-cover.jpg",
       "photos/venue-rental-01.jpg",
       "photos/venue-rental-02.jpg",
       "photos/venue-rental-03.jpg",
@@ -771,6 +816,69 @@
     "heroVideo": ""
   },
   {
+    "id": "business-dinners",
+    "name": "Бизнес-ужины",
+    "kind": "Бизнес-ужин",
+    "categories": [
+      "Бизнес-мероприятия",
+      "Активные бизнес-мероприятия"
+    ],
+    "section": "events",
+    "area": "",
+    "dates": "Круглый год, по запросу",
+    "days": 0,
+    "price": null,
+    "booking": "",
+    "desc": "Деловые ужины, активные корпоративные, партнёрские и клиентские выезды на природу (квадроциклы, гидроциклы, лыжи, сноуборды, снегоходы, катера, рыбалка, любые активности).",
+    "image": "photos/business-dinners-cover.jpg",
+    "photos": [],
+    "featured": false,
+    "plan": [],
+    "infoSections": [
+      {
+        "heading": "",
+        "paragraph": "Организация корпоративных турниров по бильярду, спортивному покеру, паделу.",
+        "items": []
+      }
+    ],
+    "activities": [],
+    "packing": [],
+    "flights": "",
+    "reviews": [],
+    "videos": [],
+    "heroVideo": ""
+  },
+  {
+    "id": "retreats",
+    "name": "Ретриты",
+    "kind": "Ретрит",
+    "categories": [],
+    "section": "events",
+    "area": "",
+    "dates": "Круглый год, по запросу",
+    "days": 0,
+    "price": null,
+    "booking": "",
+    "desc": "Выездные ретриты на природе. Программу соберёт Катя и команда.",
+    "image": "photos/retreats-cover.jpg",
+    "photos": [],
+    "featured": false,
+    "plan": [],
+    "infoSections": [
+      {
+        "heading": "",
+        "paragraph": "Локацию, дату и смету согласуем с Катей и штабом Ural Hearts.",
+        "items": []
+      }
+    ],
+    "activities": [],
+    "packing": [],
+    "flights": "",
+    "reviews": [],
+    "videos": [],
+    "heroVideo": ""
+  },
+  {
     "id": "altai-2026",
     "name": "Алтай, осень",
     "kind": "Бизнес",
@@ -784,8 +892,9 @@
     "price": null,
     "booking": "",
     "desc": "Прошедший осенний выезд: квадроциклы, Телецкое и вечера в парк-отеле на Катуни.",
-    "image": "photos/feast.jpg",
+    "image": "photos/altai-cover.jpg",
     "photos": [
+      "photos/feast.jpg",
       "photos/altai-02.jpg",
       "photos/altai-03.jpg",
       "photos/altai-04.jpg",
@@ -879,8 +988,9 @@
     "price": null,
     "booking": "",
     "desc": "Экспедиция клуба на Камчатку. Дату и маршрут штаб ещё не назвал.",
-    "image": "photos/founders-01.jpg",
+    "image": "photos/kamchatka-cover.jpg",
     "photos": [
+      "photos/founders-01.jpg",
       "photos/founders-02.jpg",
       "photos/founders-03.jpg"
     ],
