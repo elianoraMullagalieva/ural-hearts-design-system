@@ -18,7 +18,7 @@ function phoneDigitsOk(raw) {
 }
 const $ = q => document.querySelector(q);
 const main = $('#main'), dlg = $('#dialog');
-const photoRev = '20261223b';
+const photoRev = '20261224a';
 const siteRoot = p => {
   if (!p) return '';
   if (/^https?:\/\//i.test(p) || p.startsWith('//') || p.startsWith('/')) return p;
@@ -159,9 +159,32 @@ function sportActivities(trip) {
 function bookingPolicyHtml(compact) {
   return `<aside class="booking-policy panel"><h3>Бронь и оплата</h3><ul class="items"><li>Бронь бесплатна до открытия оплаты или за два месяца до выезда — что наступит раньше.</li><li>До оплаты отмена без удержаний.</li><li>После оплаты место можно передать другому человеку не позднее чем за 7 дней.</li></ul>${compact ? '' : '<p class="notes"><a class="link" href="legal/policy.html" target="_blank" rel="noopener">Политика и оферта</a></p>'}</aside>`;
 }
-function spaPush() {
+// Место на главной, с которого открыли карточку: «назад» возвращает к той же карточке, а не к началу раздела.
+let homeReturn = null;
+function rememberHomePlace(button) {
+  const el = button.closest('.card');
+  homeReturn = el
+    ? {id: button.dataset.open, top: el.getBoundingClientRect().top, left: el.parentElement.scrollLeft}
+    : {id: button.dataset.open, y: window.scrollY};
+}
+function returnHome(was) {
+  const place = homeReturn?.id === was ? homeReturn : null;
+  tab = 'trips';
+  render();
+  const card = document.getElementById(was);
+  if (place && place.y !== undefined) window.scrollTo({top: place.y, behavior: 'instant'});
+  else if (card) {
+    if (place) card.parentElement.scrollLeft = place.left;
+    else card.scrollIntoView({block: 'center', inline: 'center', behavior: 'instant'});
+    if (place) window.scrollBy({top: card.getBoundingClientRect().top - place.top, behavior: 'instant'});
+  } else window.scrollTo(0, 0);
+}
+function spaPush(fromHome = false) {
   try {
-    if (openId && tab === 'trips') history.pushState({tab, openId}, '', '/trips/' + encodeURIComponent(openId));
+    if (openId && tab === 'trips') {
+      history.scrollRestoration = 'manual'; // место на главной возвращаем сами: страница собирается заново
+      history.pushState({tab, openId, fromHome}, '', '/trips/' + encodeURIComponent(openId));
+    }
     else if (location.pathname.startsWith('/trips/')) history.pushState({tab, openId: openId || ''}, '', '/' + (HOME_TABS.has(tab) && tab !== 'trips' ? '#' + tab : ''));
   } catch { /* file:// */ }
 }
@@ -173,7 +196,7 @@ function foundersCarouselHtml() {
   const slides = foundersPhotos.map((src, i) => `<figure class="carousel-slide"><img class="photo" src="${imgSrc(src) || siteRoot(src)}" alt="Екатерина и Никита — фото ${i + 1}"></figure>`).join('');
   return `<div class="founders-carousel"><button type="button" class="carousel-btn" data-carousel-prev aria-label="Предыдущее фото">‹</button><div class="carousel-track" tabindex="0">${slides}</div><button type="button" class="carousel-btn" data-carousel-next aria-label="Следующее фото">›</button></div>`;
 }
-const customTourCard = '<article class="card" id="custom"><div class="art"><img class="photo" src="photos/founders-03.jpg" alt=""><span class="tag">Индивидуально</span></div><div class="cardbody"><div class="meta">Под вашу компанию</div><h3>Индивидуальные туры</h3><p>Закрытые встречи, корпоративные выезды и обучение в природе Урала и России — программу соберёт Катя и команда.</p><a class="link" href="${KATYA_TG}" target="_blank" rel="noopener noreferrer">Обсудить с Катей ↗</a></div></article>';
+const customTourCard = '<article class="card" id="custom"><div class="art"><img class="photo" src="photos/founders-03.jpg" alt=""><span class="tag">Индивидуально</span></div><div class="cardbody"><div class="meta">Под вашу компанию</div><h3>Индивидуальные туры</h3><p class="card-desc">Закрытые встречи, корпоративные выезды и обучение в природе Урала и России — программу соберёт Катя и команда.</p><div class="card-actions"><a class="link card-cta" href="${KATYA_TG}" target="_blank" rel="noopener noreferrer">Обсудить с Катей ↗</a></div></div></article>';
 const hotels = [
   {name:'Шермонт', area:'Шерегеш, ул. Весенняя, 62', image:'photos/hotel-shermont.jpg', text:'Первый отель Шерегеша: видовые номера, своя горнолыжная инфраструктура, ресторан и круглосуточная забота о госте. Ближайшие аэропорты — Новокузнецк, Кемерово и Новосибирск. Здесь собираем закрытый флагман и отдельные деловые или активные заезды под компанию.'},
   {name:'Ключ-Камень', area:'д. Каменка, Чусовая', image:'photos/hotel-kluchkamen.jpg', text:'Загородный клуб на берегу Чусовой: домики на скалах, ресторан «Карасик», бани с чаном, эко-тропа и кинолокации. Точка старта собственных туров Ural Hearts на гидроциклах и удобная база для закрытых выездов.'},
@@ -186,11 +209,11 @@ const hotels = [
 const partners = [
   {name:'Шатуны96', logo:'brand/partners/shaty96-logo.png', text:'Экстрим-клуб из Ивделя: снегоходные и квадро-маршруты по Северному Уралу, база и гиды для зимних программ клуба.'},
   {name:'УГМК-Застройщик', logo:'brand/partners/ugmk-logo.png', text:'Девелопер жилых и городских проектов группы УГМК: партнёр по инфраструктуре и площадкам в регионе присутствия.'},
-  {name:'Рестораны Ивана Печерского', logo:'brand/partners/pecherskiy-logo.svg', text:'Сеть ресторанов с авторской кухней: культ общего стола, банкеты и кейтеринг на мероприятиях сообщества.'},
+  {name:'Рестораны Ивана Печерского', logo:'brand/partners/pecherskiy-logo.png', tall:true, text:'Сеть ресторанов с авторской кухней: культ общего стола, банкеты и кейтеринг на мероприятиях сообщества.'},
   {name:'SledeXT', logo:'brand/partners/sledext-logo.png', text:'Туры на гидроциклах: техника, сопровождение и маршруты по воде — партнёр продуктов Ural Hearts на Чусовой и других реках.'},
   {name:'Moneymatika', logo:'brand/partners/moneymatika-logo.png', text:'Финансовые и бизнес-сервисы для предпринимателей: консультации и сопровождение решений для участников клуба.'},
-  {name:'Твой личный Ювелир (Екатеринбург)', logo:'brand/partners/yuvelir-logo.svg', text:'Ювелирная мастерская: изделия на заказ и партнёрские подарки для гостей URAL HEARTS.'},
-  {name:'Панарктикстар', logo:'brand/partners/panarcticstar-logo.png', text:'Оператор северных и арктических направлений: круизы и экспедиции для расширения маршрутной линейки клуба.'},
+  {name:'Твой личный Ювелир (Екатеринбург)', logo:'brand/partners/yuvelir-logo.png', tall:true, text:'Ювелирная мастерская: изделия на заказ и партнёрские подарки для гостей URAL HEARTS.'},
+  {name:'Панарктикстар', logo:'brand/partners/panarcticstar-logo.png', tall:true, text:'Оператор северных и арктических направлений: круизы и экспедиции для расширения маршрутной линейки клуба.'},
   {name:'СОГАЗ', logo:'brand/partners/sogaz-logo.svg', text:'Страховая компания: партнёр по страхованию участников и рисков на маршрутах клуба.'}
 ];
 const tourDiffs = [
@@ -207,14 +230,14 @@ function tripDiffHtml() {
   return `<section class="trip-diff" id="trip-diff" aria-labelledby="trip-diff-heading"><div class="subhead trip-diff-head"><h2 id="trip-diff-heading">Чем отличаются туры Ural Hearts от остальных туров?</h2></div><div class="trip-diff-grid">${items}</div></section>`;
 }
 function partnersGridHtml() {
-  const cards = partners.map(p => `<article class="partner-card"><div class="partner-logo-box"><img class="partner-logo" src="${safe(siteRoot(p.logo))}" alt="${safe(p.name)}"></div><h3>${safe(p.name)}</h3><p>${safe(p.text)}</p></article>`).join('');
+  const cards = partners.map(p => `<article class="partner-card"><div class="partner-logo-box"><img class="partner-logo${p.tall ? ' partner-logo--tall' : ''}" src="${safe(siteRoot(p.logo))}" alt="${safe(p.name)}"></div><h3>${safe(p.name)}</h3><p>${safe(p.text)}</p></article>`).join('');
   return `<p class="notes partners-lead">Компании и бренды, с которыми мы строим маршруты, сервис на площадке и впечатления для гостей. Обозначения партнёров принадлежат их правообладателям.</p><div class="partners-grid">${cards}</div>`;
 }
 function hotelCardsHtml() {
   return hotels.map(h => {
     const src = h.image?.startsWith('brand/') ? siteRoot(h.image) : imgSrc(h.image);
     const title = h.url ? `<h3><a class="link" href="${safe(h.url)}" target="_blank" rel="noopener noreferrer">${safe(h.name)} ↗</a></h3>` : `<h3>${safe(h.name)}</h3>`;
-    return `<article class="card"><div class="art">${src ? `<img class="photo" ${srcAttrs(src)} alt="${safe(h.name)}" loading="lazy" decoding="async">` : '<div class="art-fallback">Фото отеля добавим</div>'}</div><div class="cardbody"><div class="meta">${safe(h.area)}</div>${title}<p>${safe(h.text)}</p></div></article>`;
+    return `<article class="card"><div class="art">${src ? `<img class="photo" ${srcAttrs(src)} alt="${safe(h.name)}" loading="lazy" decoding="async">` : '<div class="art-fallback">Фото отеля добавим</div>'}</div><div class="cardbody"><div class="meta">${safe(h.area)}</div>${title}<p class="card-desc">${safe(h.text)}</p></div></article>`;
   }).join('');
 }
 function foundersAboutHtml() {
@@ -495,7 +518,7 @@ const jetskiTrainingCardHtml = () => {
   const img = src
     ? `<img class="photo" src="${src}" alt="Катя на стоячем гидроцикле — индивидуальные тренировки" decoding="async" loading="lazy">`
     : '<div class="art-fallback">Фото добавим</div>';
-  return `<article class="card" id="jetski-training"><div class="art">${img}<span class="tag">Гидроциклы</span></div><div class="cardbody"><div class="meta">Только Свердловская область</div><h3>Индивидуальные тренировки на стоячих гидроциклах</h3><p class="card-desc">Для новичков и опытных райдеров: разбор техники, безопасность и практика на воде. Программу и площадку подбирает Катя.</p><a class="link card-cta" href="${KATYA_TG}" target="_blank" rel="noopener noreferrer">Связаться с Катей ↗</a></div></article>`;
+  return `<article class="card" id="jetski-training"><div class="art">${img}<span class="tag">Гидроциклы</span></div><div class="cardbody"><div class="meta">Только Свердловская область</div><h3>Индивидуальные тренировки на стоячих гидроциклах</h3><p class="card-desc">Для новичков и опытных райдеров: разбор техники, безопасность и практика на воде. Программу и площадку подбирает Катя.</p><div class="card-actions"><a class="link card-cta" href="${KATYA_TG}" target="_blank" rel="noopener noreferrer">Связаться с Катей ↗</a></div></div></article>`;
 };
 function jetskiKatyaAsideHtml() {
   const katyaShot = imgSrc('photos/jetski-katya-freestyle.jpg');
@@ -688,9 +711,11 @@ document.addEventListener('click', e => {
   if (b.dataset.tab) { navSpyLockUntil = Date.now() + 2500; go(b.dataset.tab); return; }
   if (b.dataset.filter) { filter = b.dataset.filter; render(); return; }
   if (b.dataset.open) {
+    const fromHome = !openId;
+    if (fromHome) rememberHomePlace(b);
     openId = b.dataset.open;
     if (openId === window.uhJetski?.BOOKING_TRIP) window.uhJetski.resetDraft?.();
-    tab = 'trips'; shut(); render(); spaPush(); window.scrollTo(0, 0);
+    tab = 'trips'; shut(); render(); spaPush(fromHome); window.scrollTo(0, 0);
     return;
   }
   if (b.dataset.jump) {
@@ -701,13 +726,12 @@ document.addEventListener('click', e => {
     return;
   }
   if (b.dataset.act === 'sheet-back') {
+    // открыли с главной — шаг назад по истории, чтобы и кнопка браузера потом не возвращала в карточку
+    if (history.state?.fromHome) { history.back(); return; }
     const was = openId;
     openId = null;
-    if (was === window.uhJetski?.BOOKING_TRIP) { tab = 'jetski'; homeScrollAfterRender = 'jetski'; }
-    else if (INQUIRY_TRIPS.has(was) || productById(was)?.section === 'events') { tab = 'events'; homeScrollAfterRender = 'events'; }
-    else { tab = 'trips'; homeScrollAfterRender = 'trips'; }
-    render();
-    history.pushState({}, '', '/');
+    returnHome(was);
+    history.replaceState({}, '', '/');
     return;
   }
   if (b.dataset.act === 'open-merch-cart') { openMerchCart('cart'); return; }
@@ -761,7 +785,15 @@ function applyShellI18n() {
   const cookieNecessary = document.querySelector('[data-act="cookie-necessary"]');
   if (cookieNecessary) cookieNecessary.textContent = uhT('cookieNecessary');
 }
-window.addEventListener('popstate', () => { applySpaRoute(); render(); });
+window.addEventListener('popstate', () => {
+  const was = openId;
+  openId = null;
+  shut();
+  applySpaRoute();
+  if (was && !openId && !location.hash) { returnHome(was); return; }
+  render();
+  if (openId) window.scrollTo(0, 0);
+});
 async function loadJson(url, fallback) {
   try {
     const res = await fetch(url, {credentials: 'same-origin'});

@@ -206,9 +206,6 @@ dialog h2{font-size:30px;line-height:1.1;letter-spacing:-.04em;margin:8px 0}
 .hotels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
 .hotels .card{height:100%}
 .hotels .cardbody{flex:1;display:flex;flex-direction:column}
-.hotels .cardbody>.meta{min-height:2.85em;line-height:1.4;margin-bottom:0}
-.hotels .cardbody>h3{min-height:2.65em;line-height:1.15;margin:7px 0 0}
-.hotels .cardbody>p{margin-top:8px}
 .home-section{scroll-margin-top:clamp(72px,14vh,160px)}
 .home-section+.home-section{margin-top:0;padding-top:12px;border-top:1px solid #252525}
 .home-section .subhead{margin-top:10px}
@@ -564,3 +561,26 @@ html.lightbox-open{overflow:hidden}
 .lightbox-next{right:clamp(8px,2vw,24px)}
 .lightbox-single .lightbox-prev,.lightbox-single .lightbox-next{display:none}
 @media (max-width:700px){.lightbox{--lb-top:64px;--lb-bottom:80px;--lb-side:12px}.lightbox-count{bottom:28px}.lightbox-prev,.lightbox-next{top:auto;bottom:14px;transform:none}.lightbox-prev{left:14px}.lightbox-next{right:14px}}
+
+/* ================= Один вид заголовков и карточек (правки 23.12) =================
+   Заголовок раздела на главной: один размер у всех, h1 или h2. Крупнее только баннер вверху.
+   Карточка: заголовок --card-title, текст --card-text, отступы между строками 8, до кнопки и до края --card-pad. */
+:root{--card-title:22px;--card-text:14px}
+.home-section .heading h1,.home-section .subhead h2,.home-section .about h2,.home-section .gift-home-copy h2{font-size:clamp(23px,2.3vw,34px);font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.cardbody h3,.merch-body h3,.partner-card h3,.team-card h3,.trip-diff-item h3,.merch-partner-card h3{font-size:var(--card-title);letter-spacing:-.04em;line-height:1.15}
+.cardbody .card-desc,.merch-desc,.partner-card p,.team-card p,.trip-diff-item p,.merch-partner-card p{font-size:var(--card-text);line-height:1.45;color:#c8c8c8}
+.cardbody>.card-desc:first-child{margin-top:0}
+.merch-body,.partner-card,.merch-partner-card{padding:var(--card-pad)}
+.partner-logo-box{min-height:92px;margin:0 0 var(--card-pad)}
+/* логотипы «знак над подписью» — чуть выше остальных, иначе подпись не читается */
+.partner-logo--tall{max-height:68px}
+.partner-card h3,.merch-partner-card h3{margin:0 0 8px}
+.merch-buy{padding-top:var(--card-pad)}
+/* ссылка карточки: зона нажатия 40 px, но видимый отступ сверху и снизу равен полям карточки */
+.card-actions{padding-top:var(--card-pad)}
+.cardbody .card-cta{min-height:40px;margin:-10px 0}
+@media(max-width:700px){
+  :root{--card-title:18px;--card-text:13px}
+  /* у этих карточек нет своей страницы, поэтому текст показываем целиком */
+  #custom .card-desc,#jetski-training .card-desc,.jetski-home-katya .card-desc,.hotels .card-desc{display:block;-webkit-line-clamp:none;overflow:visible}
+}
